@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aquacontrol-cache-v3';
+const CACHE_NAME = 'servicasa-cache-v4';
 const ASSETS = [
   './',
   './index.html',

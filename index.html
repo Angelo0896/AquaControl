@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AquaControl — Agua y Electricidad</title>
-  <meta name="description" content="Control local de lecturas y cobros de agua (Sedapal) y electricidad para iPhone." />
+  <title>ServiCasa — Agua, Luz e Internet</title>
+  <meta name="description" content="Control local de lecturas y cobros de agua, luz e internet para iPhone." />
   <meta name="theme-color" content="#102d46" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AquaControl" />
+  <meta name="apple-mobile-web-app-title" content="ServiCasa" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <style>
@@ -20,6 +20,9 @@
       --amber: #d97706;
       --amber-bright: #f59e0b;
       --amber-soft: #fef3c7;
+      --green: #059669;
+      --green-bright: #10b981;
+      --green-soft: #d1fae5;
       --bg: #f3f6fa;
       --card: #ffffff;
       --text: #132230;
@@ -51,17 +54,13 @@
       line-height: 1.38;
       -webkit-font-smoothing: antialiased;
     }
-
-    body.is-bold {
-      --app-weight: 600;
-      --title-weight: 800;
-    }
+    body.is-bold { --app-weight: 600; --title-weight: 800; }
 
     .app {
       max-width: 620px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding: calc(var(--safe-top) + 10px) 14px calc(var(--safe-bottom) + 90px);
+      padding: calc(var(--safe-top) + 10px) 13px calc(var(--safe-bottom) + 92px);
     }
 
     /* Native-style Top Bar */
@@ -110,12 +109,9 @@
       box-shadow: 0 10px 24px rgba(16, 45, 70, 0.16);
       margin-bottom: 14px;
     }
-    .hero.water {
-      background: linear-gradient(135deg, #102d46 0%, #1d6fa3 100%);
-    }
-    .hero.elec {
-      background: linear-gradient(135deg, #2d2618 0%, #b45309 100%);
-    }
+    .hero.water { background: linear-gradient(135deg, #102d46 0%, #1d6fa3 100%); }
+    .hero.elec { background: linear-gradient(135deg, #2d2618 0%, #b45309 100%); }
+    .hero.net { background: linear-gradient(135deg, #064e3b 0%, #059669 100%); }
 
     .hero-top {
       display: flex;
@@ -123,24 +119,15 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: rgba(255, 255, 255, 0.14);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .brand h1, .hero h1 {
       margin: 0;
-      font-size: calc(19px * var(--font-scale));
+      font-size: calc(19.5px * var(--font-scale));
       font-weight: var(--title-weight);
       letter-spacing: -0.02em;
     }
@@ -150,16 +137,10 @@
       color: rgba(255, 255, 255, 0.84);
     }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: calc(11px * var(--font-scale));
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      margin-top: 10px;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: calc(11px * var(--font-scale)); font-weight: 600;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16); color: #fff; margin-top: 10px;
     }
     .hero-stats {
       display: grid;
@@ -170,53 +151,43 @@
       border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
     .hero-stat small {
-      display: block;
-      font-size: calc(10.5px * var(--font-scale));
+      display: block; font-size: calc(10.5px * var(--font-scale));
       color: rgba(255, 255, 255, 0.78);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .hero-stat strong {
-      display: block;
-      font-size: calc(14px * var(--font-scale));
+      display: block; font-size: calc(14px * var(--font-scale));
       font-weight: var(--title-weight);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     /* Section Headers */
     .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 16px 2px 9px;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 15px 2px 8px; gap: 8px;
     }
     .sec-head h2 {
-      margin: 0;
-      font-size: calc(16px * var(--font-scale));
-      font-weight: var(--title-weight);
-      letter-spacing: -0.01em;
+      margin: 0; font-size: calc(16px * var(--font-scale));
+      font-weight: var(--title-weight); letter-spacing: -0.01em;
     }
-    .sec-sub {
-      margin: -5px 2px 9px;
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--muted);
-    }
+    .sec-sub { margin: -4px 2px 9px; font-size: calc(12px * var(--font-scale)); color: var(--muted); }
 
-    /* Service Cards */
+    /* 3-Service Grid */
+    .service-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
     .service-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 11px;
+      gap: 10px;
     }
     .service-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 15px 10px;
+      border-radius: 17px;
+      padding: 13px 7px;
       text-align: center;
       box-shadow: var(--shadow);
       cursor: pointer;
@@ -224,278 +195,201 @@
     }
     .service-card:active { transform: scale(0.98); }
     .svc-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      margin: 0 auto 9px;
-      display: grid;
-      place-items: center;
+      width: 40px; height: 40px; border-radius: 50%;
+      margin: 0 auto 7px; display: grid; place-items: center;
     }
     .svc-icon.water { background: var(--blue-soft); color: var(--blue); }
     .svc-icon.elec { background: var(--amber-soft); color: var(--amber); }
+    .svc-icon.net { background: var(--green-soft); color: var(--green); }
     .service-card h3 {
-      margin: 0;
-      font-size: calc(15px * var(--font-scale));
+      margin: 0; font-size: calc(13px * var(--font-scale));
       font-weight: var(--title-weight);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .svc-unit {
-      font-size: calc(11.5px * var(--font-scale));
-      color: var(--muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: calc(10.5px * var(--font-scale));
+      color: var(--muted); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .svc-meta {
       font-size: calc(11.5px * var(--font-scale));
-      color: var(--text);
-      margin: 8px 0 10px;
-      font-weight: 500;
-      min-height: 17px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: var(--text); margin: 7px 0 8px; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .svc-cta {
-      display: inline-block;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: calc(12px * var(--font-scale));
-      font-weight: 700;
-      white-space: nowrap;
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: calc(11px * var(--font-scale)); font-weight: 700; white-space: nowrap;
     }
     .svc-cta.water { background: var(--blue-soft); color: #0c6aa5; }
     .svc-cta.elec { background: var(--amber-soft); color: #b45309; }
+    .svc-cta.net { background: var(--green-soft); color: #047857; }
 
     /* Cards & Rows */
     .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 13px 14px;
+      box-shadow: var(--shadow); margin-bottom: 12px;
     }
     .list-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; margin-bottom: 12px;
     }
     .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 13px;
-      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 11px 12px; border-bottom: 1px solid var(--line);
     }
     .row:last-child { border-bottom: 0; }
     .row-main { min-width: 0; flex: 1; }
     .row-title {
-      font-size: calc(14.5px * var(--font-scale));
+      font-size: calc(14px * var(--font-scale));
       font-weight: var(--title-weight);
-      color: var(--text);
-      word-break: break-word;
+      color: var(--text); word-break: break-word;
     }
-    .row-sub {
-      font-size: calc(12px * var(--font-scale));
-      color: var(--muted);
-      margin-top: 2px;
+    .row-sub { font-size: calc(11.5px * var(--font-scale)); color: var(--muted); margin-top: 2px; }
+    .row-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* iOS Toggle Switch for Internet */
+    .switch-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; user-select: none; margin-right: 2px;
     }
-    .row-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+    .switch-wrap small {
+      font-size: 9.5px; font-weight: 700; color: var(--muted); line-height: 1;
     }
+    .switch {
+      width: 42px; height: 24px; border-radius: 999px;
+      background: #cbd5e1; position: relative; transition: background 0.18s ease;
+    }
+    .switch.on { background: var(--green-bright); }
+    .switch::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+      transition: transform 0.18s ease;
+    }
+    .switch.on::after { transform: translateX(18px); }
 
     /* Combined Payment Card */
     .pay-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 10px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 13px 13px;
+      box-shadow: var(--shadow); margin-bottom: 10px;
     }
     .pay-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 9px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 9px;
     }
     .pay-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px;
+      display: grid; gap: 6px; background: #f8fafc;
+      border: 1px solid var(--line); border-radius: 12px; padding: 8px;
     }
+    .pay-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pay-grid.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .pay-cell small {
-      display: block;
-      font-size: calc(10.5px * var(--font-scale));
-      color: var(--muted);
+      display: block; font-size: calc(10px * var(--font-scale)); color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .pay-cell strong {
-      display: block;
-      font-size: calc(13.5px * var(--font-scale));
-      font-weight: var(--title-weight);
-      white-space: nowrap;
+      display: block; font-size: calc(12.5px * var(--font-scale));
+      font-weight: var(--title-weight); white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
     .pay-cell.total strong { color: var(--navy); }
 
+    /* Database table */
+    .db-scroll {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line); border-radius: 14px; background: #fff;
+      box-shadow: var(--shadow);
+    }
+    table.db-table {
+      width: 100%; border-collapse: collapse; min-width: 680px;
+      font-size: calc(11.5px * var(--font-scale));
+    }
+    table.db-table th, table.db-table td {
+      padding: 8px 9px; border-bottom: 1px solid var(--line);
+      text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    table.db-table th {
+      background: #f1f5f9; color: var(--navy); font-weight: 700;
+      position: sticky; top: 0;
+    }
+    table.db-table tr:last-child td { border-bottom: 0; }
+    table.db-table td.num, table.db-table th.num { text-align: right; }
+
     /* Buttons */
     .btn {
-      border: 0;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-family: inherit;
-      font-size: calc(13.5px * var(--font-scale));
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border: 0; border-radius: 12px; padding: 10px 14px;
+      font-family: inherit; font-size: calc(13.5px * var(--font-scale));
+      font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn:active { opacity: 0.85; }
     .btn-block { width: 100%; }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-water { background: var(--blue); color: #fff; }
     .btn-elec { background: var(--amber); color: #fff; }
+    .btn-net { background: var(--green); color: #fff; }
     .btn-soft { background: #e8eef4; color: var(--navy); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); }
-    .btn-ok { background: var(--ok-soft); color: var(--ok); }
-    .btn-sm { padding: 6px 10px; font-size: calc(12px * var(--font-scale)); border-radius: 10px; }
+    .btn-sm { padding: 6px 10px; font-size: calc(11.5px * var(--font-scale)); border-radius: 10px; }
     .link-btn {
-      border: 0;
-      background: transparent;
-      color: #0c6aa5;
-      font-family: inherit;
-      font-size: calc(13.5px * var(--font-scale));
-      font-weight: 700;
-      padding: 4px 6px;
-      cursor: pointer;
-      white-space: nowrap;
+      border: 0; background: transparent; color: #0c6aa5;
+      font-family: inherit; font-size: calc(13px * var(--font-scale));
+      font-weight: 700; padding: 4px 6px; cursor: pointer; white-space: nowrap;
     }
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #f8fafc;
-      color: var(--navy);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 15px;
-      flex-shrink: 0;
+      width: 31px; height: 31px; border-radius: 9px;
+      border: 1px solid var(--line); background: #f8fafc; color: var(--navy);
+      display: grid; place-items: center; cursor: pointer; font-size: 14px; flex-shrink: 0;
     }
     .icon-btn.del { color: var(--danger); background: #fff5f5; border-color: #fecaca; }
 
     /* Tabs */
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
-      background: #e9eff5;
-      padding: 4px;
-      border-radius: 13px;
-      margin-bottom: 13px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px; background: #e9eff5; padding: 4px;
+      border-radius: 13px; margin-bottom: 13px;
     }
     .tab {
-      border: 0;
-      background: transparent;
-      font-family: inherit;
-      padding: 8px 3px;
-      border-radius: 10px;
-      font-size: calc(11.5px * var(--font-scale));
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      border: 0; background: transparent; font-family: inherit;
+      padding: 8px 3px; border-radius: 10px;
+      font-size: calc(11.5px * var(--font-scale)); font-weight: 600;
+      color: var(--muted); cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .tab.active {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: 0 2px 6px rgba(16, 45, 70, 0.08);
-    }
+    .tab.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(16, 45, 70, 0.08); }
 
-    /* Segmented control for font settings */
+    /* Segmented control */
     .seg {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: #eef2f6;
-      padding: 4px;
-      border-radius: 12px;
-      margin-top: 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 6px; background: #eef2f6; padding: 4px; border-radius: 12px; margin-top: 6px;
     }
     .seg.two { grid-template-columns: repeat(2, 1fr); }
     .seg.four { grid-template-columns: repeat(2, 1fr); }
     .seg button {
-      border: 0;
-      background: transparent;
-      padding: 8px 6px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
+      border: 0; background: transparent; padding: 8px 6px; border-radius: 9px;
+      font-family: inherit; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
     }
-    .seg button.active {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: 0 2px 6px rgba(16, 45, 70, 0.08);
-    }
+    .seg button.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(16, 45, 70, 0.08); }
 
     /* Forms */
     label.field {
-      display: block;
-      font-size: calc(12px * var(--font-scale));
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 10px;
+      display: block; font-size: calc(12px * var(--font-scale));
+      font-weight: 600; color: var(--muted); margin-bottom: 10px;
     }
-    label.field input {
-      display: block;
-      width: 100%;
-      margin-top: 5px;
-      padding: 11px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 16px;
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
+    label.field input, label.field select {
+      display: block; width: 100%; margin-top: 5px;
+      padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 12px;
+      font-size: 16px; background: #fff; color: var(--text); font-family: inherit;
     }
-    label.field input:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(41, 153, 219, 0.16);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Alerts & Badges */
     .alert {
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: calc(12.5px * var(--font-scale));
-      margin-bottom: 11px;
+      border-radius: 12px; padding: 10px 12px;
+      font-size: calc(12.5px * var(--font-scale)); margin-bottom: 11px;
     }
     .alert.warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .alert.err { background: var(--danger-soft); color: var(--danger); border: 1px solid #fca5a5; }
@@ -503,172 +397,81 @@
     .alert.info { background: var(--blue-soft); color: #0c4a6e; border: 1px solid #bae6fd; }
 
     .badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      vertical-align: middle;
-      margin-left: 4px;
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; vertical-align: middle; margin-left: 4px;
     }
     .badge.ok { background: var(--ok-soft); color: var(--ok); }
     .badge.warn { background: var(--amber-soft); color: #92400e; }
     .badge.err { background: var(--danger-soft); color: var(--danger); }
     .badge.muted { background: #e2e8f0; color: #475569; }
+    .badge.net { background: var(--green-soft); color: #047857; }
 
-    /* Progress bar */
-    .progress-wrap {
-      height: 8px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .progress-bar {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--blue);
-      transition: width 0.25s ease;
-    }
+    .progress-wrap { height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; border-radius: 999px; background: var(--blue); transition: width 0.25s ease; }
     .progress-bar.elec { background: var(--amber-bright); }
 
-    /* History expandable */
-    .hist-item {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #fff;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-    .hist-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 13px;
-      cursor: pointer;
-      gap: 8px;
-    }
-    .hist-body {
-      border-top: 1px solid var(--line);
-      background: #f8fafc;
-      padding: 10px 13px;
-      font-size: calc(12.5px * var(--font-scale));
-    }
-    .hist-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 5px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      gap: 8px;
-    }
+    .hist-item { border: 1px solid var(--line); border-radius: 14px; background: #fff; margin-bottom: 10px; overflow: hidden; }
+    .hist-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 13px; cursor: pointer; gap: 8px; }
+    .hist-body { border-top: 1px solid var(--line); background: #f8fafc; padding: 10px 13px; font-size: calc(12.5px * var(--font-scale)); }
+    .hist-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #e2e8f0; gap: 8px; }
     .hist-row:last-child { border-bottom: 0; }
 
     /* Bottom nav (4 items) */
     .bnav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      position: fixed; left: 0; right: 0; bottom: 0;
       background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
-      padding: 7px 8px calc(var(--safe-bottom) + 7px);
-      z-index: 20;
+      padding: 7px 8px calc(var(--safe-bottom) + 7px); z-index: 20;
     }
-    .bnav-inner {
-      max-width: 620px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-    }
+    .bnav-inner { max-width: 620px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .bnav button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      white-space: nowrap;
+      border: 0; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 11px; font-weight: 600;
+      padding: 4px 2px; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; cursor: pointer; white-space: nowrap;
     }
     .bnav button.active { color: var(--navy); }
     .bnav svg { width: 21px; height: 21px; }
 
     /* Modal bottom sheet */
     .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: none; align-items: flex-end; justify-content: center; z-index: 50;
     }
     .backdrop.open { display: flex; }
     .sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 620px;
+      background: #fff; width: 100%; max-width: 620px;
       border-radius: 22px 22px 0 0;
       padding: 18px 16px calc(var(--safe-bottom) + 20px);
-      max-height: 88dvh;
-      overflow-y: auto;
+      max-height: 90dvh; overflow-y: auto;
       box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.16);
     }
-    .sheet-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .sheet-head h3 { margin: 0; font-size: 17px; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-row > * { flex: 1; }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(var(--safe-bottom) + 78px);
-      transform: translateX(-50%);
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      z-index: 80;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      max-width: 90%;
-      text-align: center;
+      position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 78px);
+      transform: translateX(-50%); background: var(--navy); color: #fff;
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); z-index: 80;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+      max-width: 90%; text-align: center;
     }
     .toast.show { opacity: 1; }
 
-    .empty {
-      text-align: center;
-      padding: 22px 14px;
-      color: var(--muted);
-      font-size: calc(13px * var(--font-scale));
-    }
+    .empty { text-align: center; padding: 22px 14px; color: var(--muted); font-size: calc(13px * var(--font-scale)); }
     .amount-lg {
-      font-size: calc(14.5px * var(--font-scale));
+      font-size: calc(14px * var(--font-scale));
       font-weight: var(--title-weight);
-      color: var(--navy);
-      white-space: nowrap;
-      flex-shrink: 0;
+      color: var(--navy); white-space: nowrap; flex-shrink: 0;
     }
     .mono { font-variant-numeric: tabular-nums; }
     .mt-8 { margin-top: 8px; }
     .mt-12 { margin-top: 12px; }
+    .preview-img { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
   </style>
 </head>
 <body>
@@ -723,7 +526,6 @@
     serif: 'ui-serif, Georgia, "Times New Roman", serif'
   };
 
-  // ---------- Helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
@@ -784,33 +586,17 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
 
-  // ---------- Default State ----------
+  // ---------- State ----------
   function defaultState() {
     const p = currentPeriodName();
     return {
-      version: 3,
-      tenants: [],
+      version: 4,
+      tenants: [], // { id, name, active, hasInternet }
       lastBackupAt: null,
-      uiPrefs: {
-        fontFamily: 'system', // system | rounded | serif | mono
-        fontSize: 'normal',   // small | normal | large
-        bold: false
-      },
-      water: {
-        period: p,
-        billM3: '',
-        billAmount: '',
-        readings: {},
-        history: []
-      },
-      electricity: {
-        period: p,
-        voltio: '',
-        igvFactor: 1.18,
-        billAmount: '',
-        readings: {},
-        history: []
-      }
+      uiPrefs: { fontFamily: 'system', fontSize: 'normal', bold: false },
+      internet: { amount: 30 },
+      water: { period: p, billM3: '', billAmount: '', readings: {}, history: [] },
+      electricity: { period: p, voltio: '', igvFactor: 1.18, billAmount: '', readings: {}, history: [] }
     };
   }
 
@@ -820,7 +606,8 @@
     st.tenants = tenants.map((t) => ({
       id: t.id || uid(),
       name: String(t.name || 'Inquilino').trim(),
-      active: true
+      active: true,
+      hasInternet: false
     }));
     st.water.period = v1.period || currentPeriodName();
     st.water.billM3 = v1.billM3 ?? '';
@@ -828,10 +615,7 @@
     st.electricity.period = st.water.period;
     tenants.forEach((t, i) => {
       const id = st.tenants[i].id;
-      st.water.readings[id] = {
-        previous: parseNum(t.previous),
-        current: parseNum(t.current)
-      };
+      st.water.readings[id] = { previous: parseNum(t.previous), current: parseNum(t.current) };
       st.electricity.readings[id] = { previous: null, current: null };
     });
     st.water.history = Array.isArray(v1.history) ? v1.history : [];
@@ -846,7 +630,8 @@
       ? raw.tenants.map((t) => ({
           id: t.id || uid(),
           name: String(t.name || 'Inquilino').trim(),
-          active: t.active !== false
+          active: t.active !== false,
+          hasInternet: !!t.hasInternet
         }))
       : [];
     base.lastBackupAt = raw.lastBackupAt || null;
@@ -856,7 +641,9 @@
       base.uiPrefs.fontSize = ['small', 'normal', 'large'].includes(raw.uiPrefs.fontSize) ? raw.uiPrefs.fontSize : 'normal';
       base.uiPrefs.bold = !!raw.uiPrefs.bold;
     }
-
+    if (raw.internet && typeof raw.internet === 'object') {
+      base.internet.amount = parseNum(raw.internet.amount) ?? 0;
+    }
     if (raw.water && typeof raw.water === 'object') {
       base.water.period = raw.water.period || currentPeriodName();
       base.water.billM3 = raw.water.billM3 ?? '';
@@ -883,16 +670,14 @@
     document.body.classList.toggle('is-bold', !!prefs.bold);
   }
 
-  // ---------- Storage (IndexedDB + localStorage mirror) ----------
+  // ---------- IndexedDB + localStorage mirror ----------
   function openIDB() {
     return new Promise((resolve, reject) => {
       if (!('indexedDB' in window)) return reject(new Error('No IDB'));
       const req = indexedDB.open(IDB_NAME, 1);
       req.onupgradeneeded = () => {
         const db = req.result;
-        if (!db.objectStoreNames.contains(IDB_STORE)) {
-          db.createObjectStore(IDB_STORE);
-        }
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
@@ -920,9 +705,10 @@
   }
 
   let state = defaultState();
-  let view = 'home';        // 'home' | 'tenants' | 'payments' | 'backup' | 'water' | 'elec'
-  let subTab = 'summary';   // 'summary' | 'readings' | 'bill' | 'payments'
+  let view = 'home';        // 'home' | 'tenants' | 'payments' | 'backup' | 'water' | 'elec' | 'net' | 'db'
+  let subTab = 'summary';
   let expandedHist = {};
+  let dbFilterMonth = 'all';
   let storagePersistent = false;
 
   async function initStorage() {
@@ -945,7 +731,7 @@
         const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
         if (rawV1) {
           loaded = migrateV1(JSON.parse(rawV1));
-          toast('Datos de Agua v1 migrados automáticamente');
+          toast('Datos anteriores migrados a ServiCasa');
         }
       } catch {}
     }
@@ -968,18 +754,14 @@
   }
 
   function getReading(svc, tenantId) {
-    if (!state[svc].readings[tenantId]) {
-      state[svc].readings[tenantId] = { previous: null, current: null };
-    }
+    if (!state[svc].readings[tenantId]) state[svc].readings[tenantId] = { previous: null, current: null };
     return state[svc].readings[tenantId];
   }
 
   function getLastHistoryReading(svc, tenantId) {
-    const hist = state[svc].history || [];
-    for (const h of hist) {
-      const items = h.items || h.details || [];
-      const found = items.find((x) => x.tenantId === tenantId);
-      if (found && Number.isFinite(Number(found.current))) return Number(found.current);
+    for (const h of (state[svc].history || [])) {
+      const f = (h.items || []).find((x) => x.tenantId === tenantId);
+      if (f && Number.isFinite(Number(f.current))) return Number(f.current);
     }
     return null;
   }
@@ -995,16 +777,17 @@
   }
 
   function getAverageConsumption(svc, tenantId) {
-    const hist = state[svc].history || [];
     const vals = [];
-    for (const h of hist) {
+    for (const h of (state[svc].history || [])) {
       const f = (h.items || []).find((x) => x.tenantId === tenantId);
-      if (f && Number.isFinite(Number(f.consumed)) && Number(f.consumed) >= 0) {
-        vals.push(Number(f.consumed));
-      }
+      if (f && Number.isFinite(Number(f.consumed)) && Number(f.consumed) >= 0) vals.push(Number(f.consumed));
     }
-    if (!vals.length) return null;
-    return vals.reduce((a, b) => a + b, 0) / vals.length;
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  }
+
+  function internetFeeFor(tenant) {
+    const amt = parseNum(state.internet.amount) ?? 0;
+    return tenant && tenant.hasInternet && amt > 0 ? round2(amt) : 0;
   }
 
   // ---------- Calculations ----------
@@ -1015,17 +798,12 @@
     const errors = [];
     const warnings = [];
     const rows = [];
-    let sumM3 = 0;
-    let completeCount = 0;
+    let sumM3 = 0, completeCount = 0;
 
     for (const t of tenants) {
       const r = getReading('water', t.id);
-      const prev = parseNum(r.previous);
-      const curr = parseNum(r.current);
-      let consumed = null;
-      let err = null;
-      let outlier = false;
-
+      const prev = parseNum(r.previous), curr = parseNum(r.current);
+      let consumed = null, err = null, outlier = false;
       if (prev !== null && curr !== null) {
         if (curr < prev) {
           err = 'Lectura actual menor a la anterior';
@@ -1048,36 +826,25 @@
     let residualM3 = null;
     if (billM3 !== null) {
       residualM3 = round2(billM3 - sumM3);
-      if (residualM3 < 0) {
-        errors.push(`La suma de medidores (${fmtN(sumM3)} m³) supera el recibo de Sedapal (${fmtN(billM3)} m³).`);
-      }
+      if (residualM3 < 0) errors.push(`La suma de medidores (${fmtN(sumM3)} m³) supera el recibo de Sedapal (${fmtN(billM3)} m³).`);
     }
 
     const canCalcBill = errors.length === 0 && billM3 !== null && billM3 > 0 && billAmount !== null && billAmount >= 0 && completeCount === tenants.length;
     let residualAmount = 0;
-
     if (canCalcBill) {
       const concepts = [];
       rows.forEach((row) => concepts.push({ m3: row.consumed, ref: row }));
       if (residualM3 > 0) concepts.push({ m3: residualM3, ref: null });
-
       let assigned = 0;
       concepts.forEach((c, idx) => {
-        let amt = 0;
-        if (idx === concepts.length - 1) amt = round2(billAmount - assigned);
-        else {
-          amt = round2((c.m3 / billM3) * billAmount);
-          assigned = round2(assigned + amt);
-        }
+        const amt = idx === concepts.length - 1 ? round2(billAmount - assigned) : round2((c.m3 / billM3) * billAmount);
+        if (idx !== concepts.length - 1) assigned = round2(assigned + amt);
         if (c.ref) c.ref.amount = amt;
         else residualAmount = amt;
       });
     }
 
-    return {
-      tenants, rows, billM3, billAmount, sumM3, residualM3, residualAmount,
-      completeCount, totalCount: tenants.length, errors, warnings, canCalcBill
-    };
+    return { tenants, rows, billM3, billAmount, sumM3, residualM3, residualAmount, completeCount, totalCount: tenants.length, errors, warnings, canCalcBill };
   }
 
   function calcElec() {
@@ -1088,21 +855,12 @@
     const errors = [];
     const warnings = [];
     const rows = [];
-    let sumKwh = 0;
-    let sumTenantsAmount = 0;
-    let completeCount = 0;
+    let sumKwh = 0, sumTenantsAmount = 0, completeCount = 0;
 
     for (const t of tenants) {
       const r = getReading('electricity', t.id);
-      const prev = parseNum(r.previous);
-      const curr = parseNum(r.current);
-      let consumed = null;
-      let subtotal = 0;
-      let igv = 0;
-      let amount = 0;
-      let err = null;
-      let outlier = false;
-
+      const prev = parseNum(r.previous), curr = parseNum(r.current);
+      let consumed = null, subtotal = 0, igv = 0, amount = 0, err = null, outlier = false;
       if (prev !== null && curr !== null) {
         if (curr < prev) {
           err = 'Lectura actual menor a la anterior';
@@ -1124,28 +882,84 @@
           }
         }
       }
-      rows.push({
-        tenant: t, prev, curr, consumed,
-        subtotal: round2(subtotal), igv, amount, err, outlier
-      });
+      rows.push({ tenant: t, prev, curr, consumed, subtotal: round2(subtotal), igv, amount, err, outlier });
     }
 
     sumKwh = round2(sumKwh);
     let residualAmount = null;
     if (billAmount !== null && voltio !== null && voltio >= 0) {
       residualAmount = round2(billAmount - sumTenantsAmount);
-      if (residualAmount < 0) {
-        errors.push(`La suma de inquilinos (${fmtS(sumTenantsAmount)}) supera el recibo general de luz (${fmtS(billAmount)}).`);
+      if (residualAmount < 0) errors.push(`La suma de inquilinos (${fmtS(sumTenantsAmount)}) supera el recibo general (${fmtS(billAmount)}).`);
+    }
+    const totalAmount = billAmount !== null ? round2(billAmount) : sumTenantsAmount;
+    const canCalc = errors.length === 0 && voltio !== null && voltio > 0 && tenants.length > 0 && completeCount === tenants.length;
+    return { tenants, rows, voltio, igvFactor, billAmount, sumKwh, sumTenantsAmount, residualAmount, totalAmount, completeCount, totalCount: tenants.length, errors, warnings, canCalc };
+  }
+
+  // ---------- Unified Database Records ----------
+  function buildDatabaseRecords() {
+    const map = new Map(); // key: `${period}__${tenantId || name}`
+    const monthsSet = new Set();
+
+    const getKey = (period, tenantId, name) => `${period}__${tenantId || name.toLowerCase()}`;
+    const ensure = (period, tenantId, name, isCurrent = false) => {
+      monthsSet.add(period);
+      const k = getKey(period, tenantId, name);
+      if (!map.has(k)) {
+        map.set(k, {
+          period, name, isCurrent,
+          eReading: '—', ePrice: null,
+          wReading: '—', wPrice: null,
+          netPrice: 0
+        });
+      }
+      return map.get(k);
+    };
+
+    // Closed Electricity History
+    for (const h of state.electricity.history) {
+      for (const it of (h.items || [])) {
+        const rec = ensure(h.period, it.tenantId, it.name, false);
+        rec.eReading = `${fmtN(it.previous)}→${fmtN(it.current)}`;
+        rec.ePrice = Number.isFinite(Number(it.amount)) ? Number(it.amount) : null;
+        if (it.internetAmount !== undefined) rec.netPrice = Number(it.internetAmount) || 0;
+      }
+    }
+    // Closed Water History
+    for (const h of state.water.history) {
+      for (const it of (h.items || [])) {
+        const rec = ensure(h.period, it.tenantId, it.name, false);
+        rec.wReading = `${fmtN(it.previous)}→${fmtN(it.current)}`;
+        rec.wPrice = Number.isFinite(Number(it.amount)) ? Number(it.amount) : null;
+        if (it.internetAmount !== undefined && !rec.netPrice) rec.netPrice = Number(it.internetAmount) || 0;
       }
     }
 
-    const totalAmount = billAmount !== null ? round2(billAmount) : sumTenantsAmount;
-    const canCalc = errors.length === 0 && voltio !== null && voltio > 0 && tenants.length > 0 && completeCount === tenants.length;
-    return {
-      tenants, rows, voltio, igvFactor, billAmount, sumKwh, sumTenantsAmount,
-      residualAmount, totalAmount, completeCount, totalCount: tenants.length,
-      errors, warnings, canCalc
-    };
+    // Current Active Month (in progress)
+    const wCalc = calcWater();
+    const eCalc = calcElec();
+    const activePeriod = state.water.period || state.electricity.period || currentPeriodName();
+    for (const t of activeTenants()) {
+      const wRow = wCalc.rows.find((r) => r.tenant.id === t.id);
+      const eRow = eCalc.rows.find((r) => r.tenant.id === t.id);
+      const rec = ensure(activePeriod, t.id, t.name, true);
+      if (eRow && (eRow.prev !== null || eRow.curr !== null)) {
+        rec.eReading = `${eRow.prev !== null ? fmtN(eRow.prev) : '—'}→${eRow.curr !== null ? fmtN(eRow.curr) : '—'}`;
+      }
+      if (eCalc.canCalc && eRow) rec.ePrice = eRow.amount;
+      if (wRow && (wRow.prev !== null || wRow.curr !== null)) {
+        rec.wReading = `${wRow.prev !== null ? fmtN(wRow.prev) : '—'}→${wRow.curr !== null ? fmtN(wRow.curr) : '—'}`;
+      }
+      if (wCalc.canCalcBill && wRow) rec.wPrice = wRow.amount;
+      rec.netPrice = internetFeeFor(t);
+    }
+
+    const records = Array.from(map.values()).map((r) => ({
+      ...r,
+      total: round2((r.ePrice ?? 0) + (r.wPrice ?? 0) + (r.netPrice ?? 0))
+    }));
+
+    return { records, months: Array.from(monthsSet) };
   }
 
   // ---------- Modals ----------
@@ -1160,20 +974,23 @@
     backdrop.classList.remove('open');
     sheet.innerHTML = '';
   }
-  backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) closeSheet();
-  });
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeSheet(); });
 
-  // ---------- Font Settings Modal (Gear icon) ----------
+  // ---------- Settings Modal (Font + Database) ----------
   function openSettingsModal() {
     const p = state.uiPrefs;
     openSheet(`
       <div class="sheet-head">
-        <h3>Formato de letra</h3>
+        <h3>Configuración</h3>
         <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
       </div>
+
+      <button class="btn btn-primary btn-block" style="margin-bottom:16px" onclick="window._openDatabase()">
+        Ver Base de datos acumulada
+      </button>
+
       <div style="margin-bottom:14px">
-        <div class="row-sub" style="font-weight:600">Tipo de letra</div>
+        <div class="row-sub" style="font-weight:700">Tipo de letra</div>
         <div class="seg four" id="segFont">
           <button type="button" data-val="system" class="${p.fontFamily === 'system' ? 'active' : ''}">Sistema</button>
           <button type="button" data-val="rounded" class="${p.fontFamily === 'rounded' ? 'active' : ''}">Redondeada</button>
@@ -1182,7 +999,7 @@
         </div>
       </div>
       <div style="margin-bottom:14px">
-        <div class="row-sub" style="font-weight:600">Tamaño de letra</div>
+        <div class="row-sub" style="font-weight:700">Tamaño de letra</div>
         <div class="seg" id="segSize">
           <button type="button" data-val="small" class="${p.fontSize === 'small' ? 'active' : ''}">Pequeña</button>
           <button type="button" data-val="normal" class="${p.fontSize === 'normal' ? 'active' : ''}">Normal</button>
@@ -1190,49 +1007,46 @@
         </div>
       </div>
       <div style="margin-bottom:16px">
-        <div class="row-sub" style="font-weight:600">Grosor</div>
+        <div class="row-sub" style="font-weight:700">Grosor</div>
         <div class="seg two" id="segBold">
           <button type="button" data-val="0" class="${!p.bold ? 'active' : ''}">Normal</button>
           <button type="button" data-val="1" class="${p.bold ? 'active' : ''}">Negrita</button>
         </div>
       </div>
-      <div class="card" style="background:#f8fafc;margin-bottom:12px">
-        <div class="row-title">Vista previa: S/ 145.80</div>
-        <div class="row-sub">Agua: S/ 45.00 · Luz: S/ 100.80</div>
-      </div>
-      <button class="btn btn-primary btn-block" onclick="window._closeSheet()">Listo</button>
+      <button class="btn btn-soft btn-block" onclick="window._closeSheet()">Listo</button>
     `);
 
     document.querySelectorAll('#segFont button').forEach((b) => {
       b.addEventListener('click', async () => {
         state.uiPrefs.fontFamily = b.dataset.val;
-        applyUiPrefs();
-        await saveState();
-        openSettingsModal();
-        render();
+        applyUiPrefs(); await saveState(); openSettingsModal(); render();
       });
     });
     document.querySelectorAll('#segSize button').forEach((b) => {
       b.addEventListener('click', async () => {
         state.uiPrefs.fontSize = b.dataset.val;
-        applyUiPrefs();
-        await saveState();
-        openSettingsModal();
-        render();
+        applyUiPrefs(); await saveState(); openSettingsModal(); render();
       });
     });
     document.querySelectorAll('#segBold button').forEach((b) => {
       b.addEventListener('click', async () => {
         state.uiPrefs.bold = b.dataset.val === '1';
-        applyUiPrefs();
-        await saveState();
-        openSettingsModal();
-        render();
+        applyUiPrefs(); await saveState(); openSettingsModal(); render();
       });
     });
   }
 
-  // ---------- Tenant Modal (Simplified: Name + initial readings only) ----------
+  // ---------- Toggle Internet ----------
+  async function toggleTenantInternet(id) {
+    const t = state.tenants.find((x) => x.id === id);
+    if (!t) return;
+    t.hasInternet = !t.hasInternet;
+    await saveState();
+    toast(`${t.name}: Internet ${t.hasInternet ? 'activado' : 'desactivado'}`);
+    render();
+  }
+
+  // ---------- Tenant Modal (Simplified) ----------
   function openTenantModal(editId = null) {
     const t = editId ? state.tenants.find((x) => x.id === editId) : null;
     openSheet(`
@@ -1269,7 +1083,7 @@
         toast('Inquilino actualizado');
       } else {
         const id = uid();
-        state.tenants.push({ id, name, active: true });
+        state.tenants.push({ id, name, active: true, hasInternet: false });
         const initW = parseNum(document.getElementById('tInitW').value);
         const initE = parseNum(document.getElementById('tInitE').value);
         state.water.readings[id] = { previous: initW, current: null };
@@ -1294,7 +1108,7 @@
       </div>
       <p style="font-size:14px;color:var(--muted);margin-top:0">
         ${hasHist
-          ? `<strong>${esc(t.name)}</strong> ya aparece en meses cerrados. Al desactivarlo dejará de salir en las mediciones nuevas, pero se conservará su historial.`
+          ? `<strong>${esc(t.name)}</strong> ya aparece en meses cerrados. Al desactivarlo dejará de salir en las mediciones nuevas, pero se conservará en la Base de datos.`
           : `¿Seguro que quieres eliminar a <strong>${esc(t.name)}</strong>?`}
       </p>
       <div class="btn-row mt-12">
@@ -1303,10 +1117,8 @@
       </div>
     `);
     document.getElementById('btnDoDel').addEventListener('click', async () => {
-      if (hasHist) {
-        t.active = false;
-        toast('Inquilino desactivado');
-      } else {
+      if (hasHist) { t.active = false; toast('Inquilino desactivado'); }
+      else {
         state.tenants = state.tenants.filter((x) => x.id !== id);
         delete state.water.readings[id];
         delete state.electricity.readings[id];
@@ -1363,12 +1175,10 @@
     const currIn = document.getElementById('rCurr');
     const preview = document.getElementById('rPreview');
     const updatePreview = () => {
-      const p = parseNum(prevIn.value);
-      const c = parseNum(currIn.value);
+      const p = parseNum(prevIn.value), c = parseNum(currIn.value);
       if (p !== null && c !== null) {
         if (c < p) {
-          preview.className = 'alert err';
-          preview.style.display = 'block';
+          preview.className = 'alert err'; preview.style.display = 'block';
           preview.textContent = 'La lectura actual no puede ser menor a la anterior.';
         } else {
           const cons = round2(c - p);
@@ -1378,13 +1188,10 @@
             const igv = parseNum(state.electricity.igvFactor) ?? 1.18;
             if (v !== null && v > 0) extra = ` → ${fmtS(round2(cons * v * igv))}`;
           }
-          preview.className = 'alert ok';
-          preview.style.display = 'block';
+          preview.className = 'alert ok'; preview.style.display = 'block';
           preview.textContent = `Consumo calculado: ${fmtN(cons)} ${unit}${extra}`;
         }
-      } else {
-        preview.style.display = 'none';
-      }
+      } else preview.style.display = 'none';
     };
     prevIn.addEventListener('input', updatePreview);
     currIn.addEventListener('input', updatePreview);
@@ -1392,17 +1199,12 @@
 
     document.getElementById('readingForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const p = parseNum(prevIn.value);
-      const c = parseNum(currIn.value);
+      const p = parseNum(prevIn.value), c = parseNum(currIn.value);
       if (p !== null && c !== null && c < p) {
-        toast('Revisa las lecturas: actual menor a anterior');
-        return;
+        toast('Revisa las lecturas: actual menor a anterior'); return;
       }
       state[svc].readings[tenantId] = { previous: p, current: c };
-      await saveState();
-      closeSheet();
-      toast('Lectura guardada');
-      render();
+      await saveState(); closeSheet(); toast('Lectura guardada'); render();
     });
   }
 
@@ -1413,17 +1215,10 @@
     const period = state[svc].period.trim();
     const nextP = nextPeriodName(period);
 
-    if (isWater && !calc.canCalcBill) {
-      toast('Completa todas las lecturas y el recibo de Sedapal');
-      return;
-    }
-    if (!isWater && !calc.canCalc) {
-      toast('Completa todas las lecturas y el valor por kWh');
-      return;
-    }
+    if (isWater && !calc.canCalcBill) { toast('Completa todas las lecturas y el recibo de Sedapal'); return; }
+    if (!isWater && !calc.canCalc) { toast('Completa todas las lecturas y el valor por kWh'); return; }
     if (state[svc].history.some((h) => h.period.toLowerCase() === period.toLowerCase())) {
-      toast(`El periodo "${period}" ya está cerrado en el historial`);
-      return;
+      toast(`El periodo "${period}" ya está cerrado en el historial`); return;
     }
 
     const total = isWater ? calc.billAmount : calc.totalAmount;
@@ -1433,9 +1228,8 @@
         <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
       </div>
       <div class="alert info">
-        Se guardará <strong>${esc(period)}</strong> (${fmtS(total)}) en el historial con las lecturas exactas.
-        <br/><br/>
-        Luego la app avanzará a <strong>${esc(nextP)}</strong> y moverá las lecturas actuales como <strong>lecturas anteriores</strong>.
+        Se guardará <strong>${esc(period)}</strong> (${fmtS(total)}) en el historial y en la Base de datos.
+        <br/><br/>Luego avanzará a <strong>${esc(nextP)}</strong> y moverá las lecturas actuales como <strong>anteriores</strong>.
       </div>
       <div class="btn-row mt-12">
         <button class="btn btn-soft" onclick="window._closeSheet()">Cancelar</button>
@@ -1446,81 +1240,45 @@
     document.getElementById('btnConfirmClose').addEventListener('click', async () => {
       if (isWater) {
         state.water.history.unshift({
-          id: 'h_' + Date.now(),
-          period,
-          closedAt: new Date().toISOString(),
-          billM3: calc.billM3,
-          billAmount: calc.billAmount,
-          sumM3: calc.sumM3,
-          residualM3: calc.residualM3,
-          residualAmount: calc.residualAmount,
+          id: 'h_' + Date.now(), period, closedAt: new Date().toISOString(),
+          billM3: calc.billM3, billAmount: calc.billAmount,
+          sumM3: calc.sumM3, residualM3: calc.residualM3, residualAmount: calc.residualAmount,
           items: calc.rows.map((r) => ({
-            tenantId: r.tenant.id,
-            name: r.tenant.name,
-            previous: r.prev,
-            current: r.curr,
-            consumed: r.consumed,
-            amount: r.amount
+            tenantId: r.tenant.id, name: r.tenant.name,
+            previous: r.prev, current: r.curr, consumed: r.consumed,
+            amount: r.amount, internetAmount: internetFeeFor(r.tenant)
           }))
         });
-        calc.rows.forEach((r) => {
-          state.water.readings[r.tenant.id] = { previous: r.curr, current: null };
-        });
-        state.water.period = nextP;
-        state.water.billM3 = '';
-        state.water.billAmount = '';
+        calc.rows.forEach((r) => { state.water.readings[r.tenant.id] = { previous: r.curr, current: null }; });
+        state.water.period = nextP; state.water.billM3 = ''; state.water.billAmount = '';
       } else {
         state.electricity.history.unshift({
-          id: 'h_' + Date.now(),
-          period,
-          closedAt: new Date().toISOString(),
-          voltio: calc.voltio,
-          igvFactor: calc.igvFactor,
-          billAmount: calc.billAmount,
-          sumTenantsAmount: calc.sumTenantsAmount,
-          residualAmount: calc.residualAmount,
-          sumKwh: calc.sumKwh,
-          totalAmount: calc.totalAmount,
+          id: 'h_' + Date.now(), period, closedAt: new Date().toISOString(),
+          voltio: calc.voltio, igvFactor: calc.igvFactor, billAmount: calc.billAmount,
+          sumTenantsAmount: calc.sumTenantsAmount, residualAmount: calc.residualAmount,
+          sumKwh: calc.sumKwh, totalAmount: calc.totalAmount,
           items: calc.rows.map((r) => ({
-            tenantId: r.tenant.id,
-            name: r.tenant.name,
-            previous: r.prev,
-            current: r.curr,
-            consumed: r.consumed,
-            subtotal: r.subtotal,
-            igv: r.igv,
-            amount: r.amount
+            tenantId: r.tenant.id, name: r.tenant.name,
+            previous: r.prev, current: r.curr, consumed: r.consumed,
+            subtotal: r.subtotal, igv: r.igv, amount: r.amount,
+            internetAmount: internetFeeFor(r.tenant)
           }))
         });
-        calc.rows.forEach((r) => {
-          state.electricity.readings[r.tenant.id] = { previous: r.curr, current: null };
-        });
-        state.electricity.period = nextP;
-        state.electricity.voltio = '';
-        state.electricity.billAmount = '';
+        calc.rows.forEach((r) => { state.electricity.readings[r.tenant.id] = { previous: r.curr, current: null }; });
+        state.electricity.period = nextP; state.electricity.voltio = ''; state.electricity.billAmount = '';
       }
       await saveState();
       render();
       openSheet(`
-        <div class="sheet-head">
-          <h3>Mes cerrado</h3>
-          <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
-        </div>
-        <div class="alert ok">
-          <strong>${esc(period)}</strong> guardado en el historial. Ahora el periodo activo es <strong>${esc(nextP)}</strong>.
-        </div>
-        <p style="font-size:14px;color:var(--muted)">
-          ¿Quieres guardar una copia de seguridad en <strong>Archivos / iCloud Drive</strong>?
-        </p>
+        <div class="sheet-head"><h3>Mes cerrado</h3><button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button></div>
+        <div class="alert ok"><strong>${esc(period)}</strong> guardado. Nuevo periodo activo: <strong>${esc(nextP)}</strong>.</div>
+        <p style="font-size:14px;color:var(--muted)">¿Quieres guardar una copia de seguridad en <strong>Archivos / iCloud Drive</strong>?</p>
         <div class="btn-row mt-12">
           <button class="btn btn-soft" onclick="window._closeSheet()">Ahora no</button>
           <button class="btn btn-primary" id="btnShareAfterClose">Guardar copia</button>
         </div>
       `);
-      document.getElementById('btnShareAfterClose').addEventListener('click', () => {
-        closeSheet();
-        exportBackup();
-      });
+      document.getElementById('btnShareAfterClose').addEventListener('click', () => { closeSheet(); exportBackup(); });
     });
   }
 
@@ -1529,13 +1287,8 @@
     if (!hist.length) return;
     const last = hist[0];
     openSheet(`
-      <div class="sheet-head">
-        <h3>Deshacer último cierre</h3>
-        <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
-      </div>
-      <p style="font-size:14px;color:var(--muted);margin-top:0">
-        Se restaurará el periodo <strong>${esc(last.period)}</strong> como mes activo con sus lecturas originales.
-      </p>
+      <div class="sheet-head"><h3>Deshacer último cierre</h3><button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button></div>
+      <p style="font-size:14px;color:var(--muted);margin-top:0">Se restaurará <strong>${esc(last.period)}</strong> como mes activo.</p>
       <div class="btn-row mt-12">
         <button class="btn btn-soft" onclick="window._closeSheet()">Cancelar</button>
         <button class="btn btn-danger" id="btnDoUndo">Sí, deshacer</button>
@@ -1544,31 +1297,157 @@
     document.getElementById('btnDoUndo').addEventListener('click', async () => {
       hist.shift();
       state[svc].period = last.period;
-      if (svc === 'water') {
-        state.water.billM3 = last.billM3 ?? '';
-        state.water.billAmount = last.billAmount ?? '';
-      } else {
+      if (svc === 'water') { state.water.billM3 = last.billM3 ?? ''; state.water.billAmount = last.billAmount ?? ''; }
+      else {
         state.electricity.voltio = last.voltio ?? '';
         state.electricity.igvFactor = last.igvFactor ?? 1.18;
         state.electricity.billAmount = last.billAmount ?? '';
       }
       (last.items || []).forEach((it) => {
-        if (it.tenantId) {
-          state[svc].readings[it.tenantId] = {
-            previous: parseNum(it.previous),
-            current: parseNum(it.current)
-          };
-        }
+        if (it.tenantId) state[svc].readings[it.tenantId] = { previous: parseNum(it.previous), current: parseNum(it.current) };
       });
-      await saveState();
-      closeSheet();
-      toast(`Se restauró ${last.period}`);
-      render();
+      await saveState(); closeSheet(); toast(`Se restauró ${last.period}`); render();
     });
   }
 
-  // ---------- Combined WhatsApp Share (clean & short) ----------
-  async function shareCombinedBill(tenantId) {
+  // ---------- Receipt PNG Card Generator ----------
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function generateReceiptCanvas(tenant, wAmt, eAmt, netAmt, total, periodLabel) {
+    const hasNet = netAmt > 0;
+    const width = 900;
+    const rowCount = hasNet ? 3 : 2;
+    const height = 430 + rowCount * 92 + 170;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+
+    // Outer background
+    ctx.fillStyle = '#eef3f8';
+    ctx.fillRect(0, 0, width, height);
+
+    // Card shadow + container
+    const pad = 44;
+    const cw = width - pad * 2;
+    const ch = height - pad * 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(16, 45, 70, 0.14)';
+    ctx.shadowBlur = 32;
+    ctx.shadowOffsetY = 12;
+    roundRect(ctx, pad, pad, cw, ch, 36);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.restore();
+
+    // Header banner inside card
+    ctx.save();
+    roundRect(ctx, pad, pad, cw, 168, 36);
+    ctx.clip();
+    const grad = ctx.createLinearGradient(pad, pad, pad + cw, pad + 168);
+    grad.addColorStop(0, '#102d46');
+    grad.addColorStop(1, '#1c537f');
+    ctx.fillStyle = grad;
+    ctx.fillRect(pad, pad, cw, 168);
+    ctx.restore();
+
+    // Header texts
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('ServiCasa', pad + 44, pad + 78);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+    ctx.fillText('Resumen de servicios', pad + 44, pad + 120);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+    ctx.fillText(periodLabel, pad + cw - 44, pad + 92);
+
+    // Tenant name
+    let y = pad + 236;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '600 21px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+    ctx.fillText('INQUILINO', pad + 44, y);
+    y += 46;
+    ctx.fillStyle = '#102d46';
+    ctx.font = '800 42px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif';
+    ctx.fillText(tenant.name, pad + 44, y);
+    y += 38;
+
+    // Divider
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad + 44, y);
+    ctx.lineTo(pad + cw - 44, y);
+    ctx.stroke();
+    y += 34;
+
+    // Service rows
+    const rows = [
+      { label: 'Agua', value: wAmt !== null ? fmtS(wAmt) : 'Pendiente', dot: '#2999db' },
+      { label: 'Luz', value: eAmt !== null ? fmtS(eAmt) : 'Pendiente', dot: '#f59e0b' }
+    ];
+    if (hasNet) {
+      rows.push({ label: 'Internet', value: fmtS(netAmt), dot: '#10b981' });
+    }
+
+    rows.forEach((r) => {
+      roundRect(ctx, pad + 38, y, cw - 76, 74, 18);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+
+      // Color dot
+      ctx.beginPath();
+      ctx.arc(pad + 72, y + 37, 10, 0, Math.PI * 2);
+      ctx.fillStyle = r.dot;
+      ctx.fill();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '700 30px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+      ctx.fillText(r.label, pad + 100, y + 48);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#102d46';
+      ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+      ctx.fillText(r.value, pad + cw - 68, y + 48);
+      y += 92;
+    });
+
+    y += 16;
+    // Total highlight box
+    roundRect(ctx, pad + 38, y, cw - 76, 102, 22);
+    ctx.fillStyle = '#102d46';
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+    ctx.fillText('TOTAL A PAGAR', pad + 70, y + 61);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 42px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif';
+    ctx.fillText(fmtS(total), pad + cw - 70, y + 65);
+
+    return canvas;
+  }
+
+  function openShareImageModal(tenantId) {
     const t = state.tenants.find((x) => x.id === tenantId);
     if (!t) return;
     const wCalc = calcWater();
@@ -1578,36 +1457,61 @@
 
     const wAmt = wCalc.canCalcBill && wRow ? wRow.amount : null;
     const eAmt = eCalc.canCalc && eRow ? eRow.amount : null;
-    const total = round2((wAmt ?? 0) + (eAmt ?? 0));
+    const netAmt = internetFeeFor(t);
+    const total = round2((wAmt ?? 0) + (eAmt ?? 0) + netAmt);
+    const periodLabel = state.water.period || state.electricity.period || currentPeriodName();
 
-    const lines = [
-      `Inquilino: ${t.name}`,
-      `Agua: ${wAmt !== null ? fmtS(wAmt) : 'Pendiente'}`,
-      `Luz: ${eAmt !== null ? fmtS(eAmt) : 'Pendiente'}`,
-      `Total: ${fmtS(total)}`
-    ];
-    const msg = lines.join('\n');
+    const canvas = generateReceiptCanvas(t, wAmt, eAmt, netAmt, total, periodLabel);
+    const dataUrl = canvas.toDataURL('image/png');
 
-    try {
-      if (navigator.share) {
-        await navigator.share({ text: msg });
-        return;
-      }
-    } catch (e) {
-      if (e && e.name === 'AbortError') return;
-    }
-    try {
-      await navigator.clipboard.writeText(msg);
-      toast('Resumen copiado para WhatsApp');
-    } catch {
-      openSheet(`
-        <div class="sheet-head">
-          <h3>Resumen para compartir</h3>
-          <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
-        </div>
-        <textarea style="width:100%;height:130px;border-radius:12px;border:1px solid var(--line);padding:10px;font-size:15px">${esc(msg)}</textarea>
-      `);
-    }
+    openSheet(`
+      <div class="sheet-head">
+        <h3>Compartir recibo</h3>
+        <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
+      </div>
+      <img src="${dataUrl}" alt="Recibo ${esc(t.name)}" class="preview-img" />
+      <div class="btn-row mt-12">
+        <button class="btn btn-primary" id="btnSendImg">Enviar imagen</button>
+        <button class="btn btn-soft" id="btnCopyTxt">Copiar texto</button>
+      </div>
+    `);
+
+    document.getElementById('btnSendImg').addEventListener('click', () => {
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const safeName = t.name.replace(/[^a-zA-Z0-9_-]/g, '_');
+        const filename = `ServiCasa-${safeName}.png`;
+        try {
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: `ServiCasa — ${t.name}` });
+            return;
+          }
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('Imagen descargada');
+      }, 'image/png');
+    });
+
+    document.getElementById('btnCopyTxt').addEventListener('click', async () => {
+      const lines = [
+        `Inquilino: ${t.name}`,
+        `Agua: ${wAmt !== null ? fmtS(wAmt) : 'Pendiente'}`,
+        `Luz: ${eAmt !== null ? fmtS(eAmt) : 'Pendiente'}`
+      ];
+      if (netAmt > 0) lines.push(`Internet: ${fmtS(netAmt)}`);
+      lines.push(`Total: ${fmtS(total)}`);
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        toast('Texto copiado');
+      } catch { toast('Mantén pulsada la imagen para compartir'); }
+    });
   }
 
   // ---------- Backup / Restore ----------
@@ -1615,35 +1519,23 @@
     state.lastBackupAt = new Date().toISOString();
     await saveState();
     const json = JSON.stringify(state, null, 2);
-    const filename = `AquaControl-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+    const filename = `ServiCasa-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
     const blob = new Blob([json], { type: 'application/json' });
-
     try {
       const file = new File([blob], filename, { type: 'application/json' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'Respaldo AquaControl',
-          text: 'Copia de seguridad de Agua y Electricidad'
-        });
-        toast('Respaldo compartido');
-        render();
-        return;
+        await navigator.share({ files: [file], title: 'Respaldo ServiCasa', text: 'Copia de seguridad' });
+        toast('Respaldo compartido'); render(); return;
       }
     } catch (e) {
       if (e && e.name === 'AbortError') { render(); return; }
     }
-
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('Archivo JSON descargado');
-    render();
+    toast('Respaldo JSON descargado'); render();
   }
 
   document.getElementById('restoreFile').addEventListener('change', (e) => {
@@ -1654,17 +1546,12 @@
     reader.onload = async () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        if (!parsed || typeof parsed !== 'object') throw new Error('Formato inválido');
+        if (!parsed || typeof parsed !== 'object') throw new Error('Inválido');
         state = normalizeState(parsed);
         syncPreviousFromHistoryIfEmpty('water');
         syncPreviousFromHistoryIfEmpty('electricity');
-        applyUiPrefs();
-        await saveState();
-        toast('Respaldo restaurado');
-        render();
-      } catch {
-        toast('El archivo no es un respaldo válido');
-      }
+        applyUiPrefs(); await saveState(); toast('Respaldo restaurado'); render();
+      } catch { toast('Archivo de respaldo no válido'); }
     };
     reader.readAsText(file);
   });
@@ -1672,18 +1559,18 @@
   // ---------- Components ----------
   function gearBtnHtml() {
     return `
-      <button class="gear-btn" type="button" title="Formato de letra" onclick="window._openSettings()">
+      <button class="gear-btn" type="button" title="Configuración" onclick="window._openSettings()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     `;
   }
 
-  function backTopBar() {
+  function backTopBar(label = 'Inicio') {
     return `
       <div class="topbar">
         <button class="nav-back" type="button" onclick="window._goHome()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          <span>Inicio</span>
+          <span>${label}</span>
         </button>
       </div>
     `;
@@ -1695,27 +1582,22 @@
     const eCalc = calcElec();
     const tenants = activeTenants();
     const bDays = daysSince(state.lastBackupAt);
-
-    const wSummary = wCalc.canCalcBill
-      ? `${state.water.period} · ${fmtS(wCalc.billAmount)}`
-      : `${wCalc.completeCount}/${wCalc.totalCount} lecturas`;
-
-    const eSummary = eCalc.canCalc
-      ? `${state.electricity.period} · ${fmtS(eCalc.totalAmount)}`
-      : `${eCalc.completeCount}/${eCalc.totalCount} lecturas`;
+    const netAmt = parseNum(state.internet.amount) ?? 0;
 
     return `
       <header class="hero">
         <div class="hero-top">
           <div class="brand">
             <div class="brand-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M9.5 3.5C9.5 3.5 4.5 9.2 4.5 13.5a5 5 0 0 0 10 0c0-4.3-5-10-5-10Z" fill="#2999db"/>
-                <path d="M16 7l-3.5 6H15l-1 5 4.5-6.5H16L16 7Z" fill="#f59e0b"/>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M8 3.5C8 3.5 3.5 8.5 3.5 12a4.5 4.5 0 0 0 9 0c0-3.5-4.5-8.5-4.5-8.5Z" fill="#2999db"/>
+                <path d="M16 3l-3.2 5.5H15l-1 4.5 4-6h-2.2L16 3Z" fill="#f59e0b"/>
+                <path d="M8 18.5a6.5 6.5 0 0 1 8 0" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="20.6" r="1.2" fill="#10b981"/>
               </svg>
             </div>
             <div>
-              <h1>AquaControl</h1>
+              <h1>ServiCasa</h1>
               <p class="hero-sub">Control de servicios en tu iPhone</p>
             </div>
           </div>
@@ -1724,28 +1606,36 @@
         <div class="pill">● Solo en este dispositivo${bDays !== null && bDays > 35 ? ' · Respalda tus datos' : ''}</div>
       </header>
 
-      <div class="sec-head">
-        <h2>Seleccionar servicio</h2>
-      </div>
-      <div class="service-grid">
+      <div class="sec-head"><h2>Seleccionar servicio</h2></div>
+      <div class="service-grid-3">
         <div class="service-card" onclick="window._openService('water')">
           <div class="svc-icon water">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
           </div>
           <h3>Agua</h3>
           <div class="svc-unit">Sedapal · m³</div>
-          <div class="svc-meta">${esc(wSummary)}</div>
+          <div class="svc-meta mono">${wCalc.billAmount !== null && wCalc.billAmount !== '' ? fmtS(wCalc.billAmount) : `${wCalc.completeCount}/${wCalc.totalCount} lect.`}</div>
           <span class="svc-cta water">Abrir ›</span>
         </div>
 
         <div class="service-card" onclick="window._openService('elec')">
           <div class="svc-icon elec">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <h3>Electricidad</h3>
           <div class="svc-unit">Luz · kWh</div>
-          <div class="svc-meta">${esc(eSummary)}</div>
+          <div class="svc-meta mono">${eCalc.billAmount !== null && eCalc.billAmount !== '' ? fmtS(eCalc.billAmount) : `${eCalc.completeCount}/${eCalc.totalCount} lect.`}</div>
           <span class="svc-cta elec">Abrir ›</span>
+        </div>
+
+        <div class="service-card" onclick="window._openService('net')">
+          <div class="svc-icon net">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <h3>Internet</h3>
+          <div class="svc-unit">Cuota fija</div>
+          <div class="svc-meta mono">${fmtS(netAmt)}</div>
+          <span class="svc-cta net">Abrir ›</span>
         </div>
       </div>
 
@@ -1753,24 +1643,120 @@
         <h2>Inquilinos (compartidos)</h2>
         <button class="link-btn" onclick="window._openTenantModal()">+ Agregar</button>
       </div>
-      <p class="sec-sub">Se usan en Agua y Electricidad</p>
       <div class="list-card">
         ${tenants.length === 0 ? `
-          <div class="empty">
-            Aún no hay inquilinos registrados.<br/>Pulsa <strong>+ Agregar</strong> para comenzar.
-          </div>
+          <div class="empty">Aún no hay inquilinos registrados.<br/>Pulsa <strong>+ Agregar</strong> para comenzar.</div>
         ` : tenants.map((t) => `
           <div class="row">
             <div class="row-main">
               <div class="row-title">${esc(t.name)}</div>
             </div>
             <div class="row-actions">
+              <div class="switch-wrap" onclick="window._toggleNet('${t.id}')" title="Activar o desactivar Internet">
+                <div class="switch ${t.hasInternet ? 'on' : ''}"></div>
+                <small>Internet</small>
+              </div>
               <button class="icon-btn" title="Editar" onclick="window._openTenantModal('${t.id}')">✎</button>
               <button class="icon-btn del" title="Eliminar" onclick="window._delTenant('${t.id}')">🗑</button>
             </div>
           </div>
         `).join('')}
       </div>
+    `;
+  }
+
+  function renderInternetPage() {
+    const netAmt = parseNum(state.internet.amount) ?? 0;
+    const withNet = activeTenants().filter((t) => t.hasInternet);
+    return `
+      ${backTopBar('Inicio')}
+      <header class="hero net">
+        <div class="hero-top">
+          <div>
+            <h1>Internet</h1>
+            <p class="hero-sub">Cuota fija mensual por inquilino</p>
+          </div>
+          ${gearBtnHtml()}
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><small>Cuota</small><strong class="mono">${fmtS(netAmt)}</strong></div>
+          <div class="hero-stat"><small>Activos</small><strong>${withNet.length}</strong></div>
+          <div class="hero-stat"><small>Total</small><strong class="mono">${fmtS(round2(netAmt * withNet.length))}</strong></div>
+        </div>
+      </header>
+
+      <div class="card">
+        <label class="field">Monto fijo mensual de Internet (S/)
+          <input type="number" step="0.01" inputmode="decimal" id="netAmountInput" value="${esc(state.internet.amount)}" placeholder="Ej: 30.00" />
+        </label>
+        <button class="btn btn-net btn-block mt-8" id="btnSaveNet">Guardar monto</button>
+      </div>
+
+      <div class="alert info">
+        Activa o desactiva el interruptor <strong>Internet</strong> al lado de cada inquilino en la pantalla de <strong>Inicio</strong> para sumarle automáticamente este monto en <strong>Pagos</strong>.
+      </div>
+    `;
+  }
+
+  function renderDatabasePage() {
+    const { records, months } = buildDatabaseRecords();
+    const filtered = dbFilterMonth === 'all' ? records : records.filter((r) => r.period === dbFilterMonth);
+
+    return `
+      ${backTopBar('Inicio')}
+      <header class="hero">
+        <div class="hero-top">
+          <div>
+            <h1>Base de datos</h1>
+            <p class="hero-sub">Registro acumulado mes tras mes</p>
+          </div>
+          ${gearBtnHtml()}
+        </div>
+      </header>
+
+      <div class="card">
+        <label class="field" style="margin-bottom:0">Filtrar por mes
+          <select id="dbMonthSelect">
+            <option value="all" ${dbFilterMonth === 'all' ? 'selected' : ''}>Todos los meses (${records.length} registros)</option>
+            ${months.map((m) => `<option value="${esc(m)}" ${dbFilterMonth === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+
+      ${filtered.length === 0 ? `
+        <div class="card empty">Aún no hay registros acumulados.</div>
+      ` : `
+        <div class="db-scroll">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th>Nombre</th>
+                <th>Med. Luz</th>
+                <th class="num">Precio Luz</th>
+                <th>Med. Agua</th>
+                <th class="num">Precio Agua</th>
+                <th class="num">Internet</th>
+                <th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map((r) => `
+                <tr>
+                  <td>${esc(r.period)}${r.isCurrent ? ' <span class="badge ok">Actual</span>' : ''}</td>
+                  <td><strong>${esc(r.name)}</strong></td>
+                  <td>${esc(r.eReading)}</td>
+                  <td class="num">${r.ePrice !== null ? fmtS(r.ePrice) : '—'}</td>
+                  <td>${esc(r.wReading)}</td>
+                  <td class="num">${r.wPrice !== null ? fmtS(r.wPrice) : '—'}</td>
+                  <td class="num">${r.netPrice > 0 ? fmtS(r.netPrice) : '—'}</td>
+                  <td class="num"><strong>${fmtS(r.total)}</strong></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `}
     `;
   }
 
@@ -1784,7 +1770,7 @@
         <div class="hero-top">
           <div>
             <h1>Pagos</h1>
-            <p class="hero-sub">Resumen combinado de Agua y Luz por inquilino</p>
+            <p class="hero-sub">Resumen combinado para compartir como imagen</p>
           </div>
           ${gearBtnHtml()}
         </div>
@@ -1797,29 +1783,24 @@
         const eRow = eCalc.rows.find((r) => r.tenant.id === t.id);
         const wAmt = wCalc.canCalcBill && wRow ? wRow.amount : null;
         const eAmt = eCalc.canCalc && eRow ? eRow.amount : null;
-        const hasAny = wAmt !== null || eAmt !== null;
-        const total = round2((wAmt ?? 0) + (eAmt ?? 0));
+        const netAmt = internetFeeFor(t);
+        const hasAny = wAmt !== null || eAmt !== null || netAmt > 0;
+        const total = round2((wAmt ?? 0) + (eAmt ?? 0) + netAmt);
+        const colsClass = netAmt > 0 ? 'c4' : 'c3';
+
         return `
           <div class="pay-card">
             <div class="pay-card-head">
-              <div class="row-title">${esc(t.name)}</div>
-              <button class="btn btn-sm btn-primary" ${hasAny ? '' : 'disabled style="opacity:0.45"'} onclick="window._shareCombined('${t.id}')">
+              <div class="row-title">${esc(t.name)}${t.hasInternet ? ' <span class="badge net">Wi-Fi</span>' : ''}</div>
+              <button class="btn btn-sm btn-primary" ${hasAny ? '' : 'disabled style="opacity:0.45"'} onclick="window._shareImage('${t.id}')">
                 Compartir ↗
               </button>
             </div>
-            <div class="pay-grid">
-              <div class="pay-cell">
-                <small>Agua</small>
-                <strong>${wAmt !== null ? fmtS(wAmt) : '—'}</strong>
-              </div>
-              <div class="pay-cell">
-                <small>Luz</small>
-                <strong>${eAmt !== null ? fmtS(eAmt) : '—'}</strong>
-              </div>
-              <div class="pay-cell total">
-                <small>Total</small>
-                <strong>${hasAny ? fmtS(total) : '—'}</strong>
-              </div>
+            <div class="pay-grid ${colsClass}">
+              <div class="pay-cell"><small>Agua</small><strong>${wAmt !== null ? fmtS(wAmt) : '—'}</strong></div>
+              <div class="pay-cell"><small>Luz</small><strong>${eAmt !== null ? fmtS(eAmt) : '—'}</strong></div>
+              ${netAmt > 0 ? `<div class="pay-cell"><small>Internet</small><strong>${fmtS(netAmt)}</strong></div>` : ''}
+              <div class="pay-cell total"><small>Total</small><strong>${hasAny ? fmtS(total) : '—'}</strong></div>
             </div>
           </div>
         `;
@@ -1828,19 +1809,10 @@
       ${(wCalc.canCalcBill && wCalc.residualM3 > 0) || (eCalc.canCalc && eCalc.residualAmount !== null) ? `
         <div class="sec-head"><h2>Primer piso · compartido</h2></div>
         <div class="pay-card">
-          <div class="pay-grid">
-            <div class="pay-cell">
-              <small>Agua</small>
-              <strong>${wCalc.canCalcBill && wCalc.residualM3 > 0 ? fmtS(wCalc.residualAmount) : '—'}</strong>
-            </div>
-            <div class="pay-cell">
-              <small>Luz</small>
-              <strong>${eCalc.canCalc && eCalc.residualAmount !== null ? fmtS(eCalc.residualAmount) : '—'}</strong>
-            </div>
-            <div class="pay-cell total">
-              <small>Total</small>
-              <strong>${fmtS(round2((wCalc.canCalcBill && wCalc.residualM3 > 0 ? wCalc.residualAmount : 0) + (eCalc.canCalc && eCalc.residualAmount !== null ? eCalc.residualAmount : 0)))}</strong>
-            </div>
+          <div class="pay-grid c3">
+            <div class="pay-cell"><small>Agua</small><strong>${wCalc.canCalcBill && wCalc.residualM3 > 0 ? fmtS(wCalc.residualAmount) : '—'}</strong></div>
+            <div class="pay-cell"><small>Luz</small><strong>${eCalc.canCalc && eCalc.residualAmount !== null ? fmtS(eCalc.residualAmount) : '—'}</strong></div>
+            <div class="pay-cell total"><small>Total</small><strong>${fmtS(round2((wCalc.canCalcBill && wCalc.residualM3 > 0 ? wCalc.residualAmount : 0) + (eCalc.canCalc && eCalc.residualAmount !== null ? eCalc.residualAmount : 0)))}</strong></div>
           </div>
         </div>
       ` : ''}
@@ -1855,12 +1827,11 @@
         <div class="hero-top">
           <div>
             <h1>Inquilinos</h1>
-            <p class="hero-sub">Lista única compartida para Agua y Electricidad</p>
+            <p class="hero-sub">Lista única compartida para todos los servicios</p>
           </div>
           ${gearBtnHtml()}
         </div>
       </header>
-
       <div class="sec-head">
         <h2>Activos (${active.length})</h2>
         <button class="link-btn" onclick="window._openTenantModal()">+ Agregar</button>
@@ -1870,7 +1841,7 @@
           active.map((t) => `
             <div class="row">
               <div class="row-main">
-                <div class="row-title">${esc(t.name)}</div>
+                <div class="row-title">${esc(t.name)}${t.hasInternet ? ' <span class="badge net">Wi-Fi</span>' : ''}</div>
               </div>
               <div class="row-actions">
                 <button class="icon-btn" onclick="window._openTenantModal('${t.id}')">✎</button>
@@ -1879,16 +1850,12 @@
             </div>
           `).join('')}
       </div>
-
       ${inactive.length > 0 ? `
         <div class="sec-head"><h2>Inactivos (${inactive.length})</h2></div>
-        <p class="sec-sub">Se conservan para su historial de meses pasados.</p>
         <div class="list-card">
           ${inactive.map((t) => `
             <div class="row">
-              <div class="row-main">
-                <div class="row-title" style="color:var(--muted)">${esc(t.name)}</div>
-              </div>
+              <div class="row-main"><div class="row-title" style="color:var(--muted)">${esc(t.name)}</div></div>
               <button class="btn btn-sm btn-soft" onclick="window._reactivateTenant('${t.id}')">Reactivar</button>
             </div>
           `).join('')}
@@ -1909,21 +1876,19 @@
           ${gearBtnHtml()}
         </div>
       </header>
-
       <div class="card">
         <div class="row-title">Estado del almacenamiento</div>
         <div class="row-sub mt-8">
-          Inquilinos registrados: <strong>${state.tenants.length}</strong><br/>
-          Meses cerrados en Agua: <strong>${state.water.history.length}</strong><br/>
-          Meses cerrados en Electricidad: <strong>${state.electricity.history.length}</strong><br/>
+          Inquilinos: <strong>${state.tenants.length}</strong><br/>
+          Meses cerrados Agua: <strong>${state.water.history.length}</strong><br/>
+          Meses cerrados Luz: <strong>${state.electricity.history.length}</strong><br/>
           Último respaldo: <strong>${esc(fmtDateShort(state.lastBackupAt))}${bDays !== null ? ` (hace ${bDays} día${bDays === 1 ? '' : 's'})` : ''}</strong><br/>
-          Protección persistente: <strong>${storagePersistent ? 'Activa' : 'Recomendado instalar en pantalla de inicio'}</strong>
+          Protección persistente: <strong>${storagePersistent ? 'Activa' : 'Instala en pantalla de inicio'}</strong>
         </div>
       </div>
-
       <div class="card">
         <div class="row-title">Copia de seguridad (.json)</div>
-        <p class="row-sub mt-8">Incluye inquilinos, lecturas actuales, formato de letra e historial de Agua y Electricidad.</p>
+        <p class="row-sub mt-8">Incluye inquilinos, lecturas, Internet, formato de letra e historial completo.</p>
         <div class="btn-row mt-12">
           <button class="btn btn-primary" onclick="window._exportBackup()">Exportar</button>
           <button class="btn btn-soft" onclick="document.getElementById('restoreFile').click()">Restaurar</button>
@@ -1934,16 +1899,10 @@
 
   function renderServiceTabs() {
     const labelBill = view === 'water' ? 'Recibo' : 'Tarifa';
-    const items = [
-      ['summary', 'Resumen'],
-      ['readings', 'Mediciones'],
-      ['bill', labelBill],
-      ['payments', 'Pagos']
-    ];
     return `
       <div class="tabs">
-        ${items.map(([k, label]) => `
-          <button class="tab ${subTab === k ? 'active' : ''}" onclick="window._setSubTab('${k}')">${label}</button>
+        ${[['summary','Resumen'],['readings','Mediciones'],['bill',labelBill],['payments','Pagos']].map(([k,l]) => `
+          <button class="tab ${subTab === k ? 'active' : ''}" onclick="window._setSubTab('${k}')">${l}</button>
         `).join('')}
       </div>
     `;
@@ -1953,59 +1912,27 @@
     const hist = state[svc].history || [];
     const isWater = svc === 'water';
     const unit = isWater ? 'm³' : 'kWh';
-    if (!hist.length) {
-      return `<div class="card empty">Todavía no hay meses cerrados en ${isWater ? 'Agua' : 'Electricidad'}.</div>`;
-    }
+    if (!hist.length) return `<div class="card empty">Todavía no hay meses cerrados.</div>`;
     return hist.map((h, idx) => {
       const key = `${svc}_${h.id || idx}`;
       const open = !!expandedHist[key];
       const total = isWater ? h.billAmount : h.totalAmount;
-      const prevHist = hist[idx + 1];
-      let deltaTxt = '';
-      if (prevHist) {
-        const prevTot = isWater ? prevHist.billAmount : prevHist.totalAmount;
-        if (Number.isFinite(Number(prevTot)) && Number.isFinite(Number(total))) {
-          const diff = round2(total - prevTot);
-          deltaTxt = diff >= 0 ? `+${fmtS(diff)} vs mes previo` : `${fmtS(diff)} vs mes previo`;
-        }
-      }
       return `
         <div class="hist-item">
           <div class="hist-head" onclick="window._toggleHist('${key}')">
-            <div style="min-width:0">
-              <div class="row-title">${esc(h.period)}</div>
-              <div class="row-sub">${fmtDateShort(h.closedAt)}${deltaTxt ? ` · ${deltaTxt}` : ''}</div>
-            </div>
-            <div style="text-align:right;flex-shrink:0">
-              <div class="amount-lg mono">${fmtS(total)}</div>
-              <div class="row-sub">${open ? 'Ocultar ▲' : 'Ver detalle ▼'}</div>
-            </div>
+            <div><div class="row-title">${esc(h.period)}</div><div class="row-sub">${fmtDateShort(h.closedAt)}</div></div>
+            <div style="text-align:right"><div class="amount-lg mono">${fmtS(total)}</div><div class="row-sub">${open ? 'Ocultar ▲' : 'Ver detalle ▼'}</div></div>
           </div>
           ${open ? `
             <div class="hist-body">
-              ${isWater ? `
-                <div class="hist-row"><span>Recibo Sedapal</span><strong>${fmtN(h.billM3)} m³ · ${fmtS(h.billAmount)}</strong></div>
-              ` : `
-                <div class="hist-row"><span>Voltio (kWh)</span><strong>S/ ${h.voltio} (× ${h.igvFactor || 1.18})</strong></div>
-              `}
               ${(h.items || []).map((it) => `
                 <div class="hist-row">
                   <span>${esc(it.name)} <small style="color:var(--muted)">(${fmtN(it.previous)}→${fmtN(it.current)} · ${fmtN(it.consumed)} ${unit})</small></span>
                   <strong class="mono">${fmtS(it.amount)}</strong>
                 </div>
               `).join('')}
-              ${isWater && Number(h.residualM3) > 0 ? `
-                <div class="hist-row">
-                  <span>Primer piso · compartido <small style="color:var(--muted)">(${fmtN(h.residualM3)} m³)</small></span>
-                  <strong class="mono">${fmtS(h.residualAmount)}</strong>
-                </div>
-              ` : ''}
-              ${!isWater && h.residualAmount !== null && h.residualAmount !== undefined ? `
-                <div class="hist-row">
-                  <span>Primer piso · compartido</span>
-                  <strong class="mono">${fmtS(h.residualAmount)}</strong>
-                </div>
-              ` : ''}
+              ${isWater && Number(h.residualM3) > 0 ? `<div class="hist-row"><span>Primer piso · compartido</span><strong class="mono">${fmtS(h.residualAmount)}</strong></div>` : ''}
+              ${!isWater && h.residualAmount !== null && h.residualAmount !== undefined ? `<div class="hist-row"><span>Primer piso · compartido</span><strong class="mono">${fmtS(h.residualAmount)}</strong></div>` : ''}
             </div>
           ` : ''}
         </div>
@@ -2016,7 +1943,6 @@
   function renderWater() {
     const c = calcWater();
     const pct = c.totalCount ? Math.round((c.completeCount / c.totalCount) * 100) : 0;
-
     let content = '';
     if (subTab === 'summary') {
       content = `
@@ -2028,35 +1954,20 @@
         ${c.errors.map((e) => `<div class="alert err">${esc(e)}</div>`).join('')}
         ${c.warnings.map((w) => `<div class="alert warn">⚠ ${esc(w)}</div>`).join('')}
         <div class="service-grid">
-          <div class="service-card" onclick="window._setSubTab('readings')">
-            <h3>Mediciones</h3>
-            <div class="svc-unit">Lecturas en m³</div>
-          </div>
-          <div class="service-card" onclick="window._setSubTab('bill')">
-            <h3>Recibo Sedapal</h3>
-            <div class="svc-unit">${c.billAmount !== null ? fmtS(c.billAmount) : 'Ingresar monto'}</div>
-          </div>
+          <div class="service-card" onclick="window._setSubTab('readings')"><h3>Mediciones</h3><div class="svc-unit">Lecturas en m³</div></div>
+          <div class="service-card" onclick="window._setSubTab('bill')"><h3>Recibo Sedapal</h3><div class="svc-unit">${c.billAmount !== null ? fmtS(c.billAmount) : 'Ingresar monto'}</div></div>
         </div>
-        <div class="mt-12">
-          <button class="btn btn-water btn-block" onclick="window._setSubTab('payments')">Ver pagos y cerrar mes</button>
-        </div>
+        <div class="mt-12"><button class="btn btn-water btn-block" onclick="window._setSubTab('payments')">Ver pagos y cerrar mes</button></div>
       `;
     } else if (subTab === 'readings') {
       content = `
-        <div class="card">
-          <label class="field">Periodo activo
-            <input type="text" id="wPeriod" value="${esc(state.water.period)}" placeholder="Ej: Diciembre 2026" />
-          </label>
-        </div>
+        <div class="card"><label class="field">Periodo activo<input type="text" id="wPeriod" value="${esc(state.water.period)}" /></label></div>
         <div class="list-card">
           ${c.rows.length === 0 ? `<div class="empty">Agrega inquilinos en la pantalla de Inicio.</div>` :
             c.rows.map((r) => `
               <div class="row" style="cursor:pointer" onclick="window._openReading('water','${r.tenant.id}')">
                 <div class="row-main">
-                  <div class="row-title">
-                    ${esc(r.tenant.name)}
-                    ${r.err ? `<span class="badge err">Error</span>` : r.outlier ? `<span class="badge warn">Alto</span>` : r.consumed !== null ? `<span class="badge ok">${fmtN(r.consumed)} m³</span>` : `<span class="badge muted">Pendiente</span>`}
-                  </div>
+                  <div class="row-title">${esc(r.tenant.name)}${r.err ? `<span class="badge err">Error</span>` : r.outlier ? `<span class="badge warn">Alto</span>` : r.consumed !== null ? `<span class="badge ok">${fmtN(r.consumed)} m³</span>` : `<span class="badge muted">Pendiente</span>`}</div>
                   <div class="row-sub mono">Ant: ${r.prev !== null ? fmtN(r.prev) : '—'} · Act: ${r.curr !== null ? fmtN(r.curr) : '—'}</div>
                 </div>
                 <div class="svc-cta water">Editar</div>
@@ -2067,95 +1978,53 @@
     } else if (subTab === 'bill') {
       content = `
         <div class="card">
-          <label class="field">Periodo
-            <input type="text" id="wbPeriod" value="${esc(state.water.period)}" />
-          </label>
+          <label class="field">Periodo<input type="text" id="wbPeriod" value="${esc(state.water.period)}" /></label>
           <div class="grid-2">
-            <label class="field">Consumo total Sedapal (m³)
-              <input type="number" step="0.01" inputmode="decimal" id="wbM3" value="${esc(state.water.billM3)}" placeholder="Ej: 45" />
-            </label>
-            <label class="field">Importe total recibo (S/)
-              <input type="number" step="0.01" inputmode="decimal" id="wbAmt" value="${esc(state.water.billAmount)}" placeholder="Ej: 180.50" />
-            </label>
+            <label class="field">Consumo Sedapal (m³)<input type="number" step="0.01" inputmode="decimal" id="wbM3" value="${esc(state.water.billM3)}" /></label>
+            <label class="field">Importe total (S/)<input type="number" step="0.01" inputmode="decimal" id="wbAmt" value="${esc(state.water.billAmount)}" /></label>
           </div>
           <button class="btn btn-water btn-block mt-8" id="btnSaveWBill">Guardar recibo</button>
         </div>
         <div class="card">
           <div class="row-title">Primer piso · consumo compartido</div>
-          <div class="row-sub mt-8 mono">
-            Suma inquilinos: <strong>${fmtN(c.sumM3)} m³</strong><br/>
-            Consumo recibo: <strong>${c.billM3 !== null ? fmtN(c.billM3) + ' m³' : '—'}</strong><br/>
-            Diferencia primer piso: <strong>${c.residualM3 !== null ? fmtN(c.residualM3) + ' m³' : '—'}</strong>
-          </div>
+          <div class="row-sub mt-8 mono">Suma inquilinos: <strong>${fmtN(c.sumM3)} m³</strong><br/>Diferencia primer piso: <strong>${c.residualM3 !== null ? fmtN(c.residualM3) + ' m³' : '—'}</strong></div>
         </div>
       `;
-    } else if (subTab === 'payments') {
+    } else {
       content = `
         ${c.errors.map((e) => `<div class="alert err">${esc(e)}</div>`).join('')}
-        ${c.warnings.map((w) => `<div class="alert warn">⚠ ${esc(w)}</div>`).join('')}
         <div class="list-card">
           ${c.rows.map((r) => `
             <div class="row">
-              <div class="row-main">
-                <div class="row-title">${esc(r.tenant.name)}</div>
-                <div class="row-sub mono">
-                  ${r.consumed !== null ? `${fmtN(r.prev)} → ${fmtN(r.curr)} (${fmtN(r.consumed)} m³)` : 'Falta lectura'}
-                </div>
-              </div>
+              <div class="row-main"><div class="row-title">${esc(r.tenant.name)}</div><div class="row-sub mono">${r.consumed !== null ? `${fmtN(r.prev)} → ${fmtN(r.curr)} (${fmtN(r.consumed)} m³)` : 'Falta lectura'}</div></div>
               <div class="amount-lg mono">${c.canCalcBill ? fmtS(r.amount) : '—'}</div>
             </div>
           `).join('')}
-          ${c.canCalcBill && c.residualM3 > 0 ? `
-            <div class="row" style="background:#f8fafc">
-              <div class="row-main">
-                <div class="row-title">Primer piso · compartido</div>
-                <div class="row-sub mono">${fmtN(c.residualM3)} m³ residuales</div>
-              </div>
-              <div class="amount-lg mono">${fmtS(c.residualAmount)}</div>
-            </div>
-          ` : ''}
+          ${c.canCalcBill && c.residualM3 > 0 ? `<div class="row" style="background:#f8fafc"><div class="row-main"><div class="row-title">Primer piso · compartido</div><div class="row-sub mono">${fmtN(c.residualM3)} m³ residuales</div></div><div class="amount-lg mono">${fmtS(c.residualAmount)}</div></div>` : ''}
         </div>
-
-        <button class="btn btn-water btn-block" ${c.canCalcBill ? '' : 'disabled style="opacity:0.5"'} onclick="window._openCloseMonth('water')">
-          Cerrar mes y preparar siguiente
-        </button>
-        ${state.water.history.length > 0 ? `
-          <button class="btn btn-soft btn-block mt-8" onclick="window._undoClose('water')">
-            ↺ Deshacer último cierre (${esc(state.water.history[0].period)})
-          </button>
-        ` : ''}
-
+        <button class="btn btn-water btn-block" ${c.canCalcBill ? '' : 'disabled style="opacity:0.5"'} onclick="window._openCloseMonth('water')">Cerrar mes y preparar siguiente</button>
+        ${state.water.history.length ? `<button class="btn btn-soft btn-block mt-8" onclick="window._undoClose('water')">↺ Deshacer último cierre (${esc(state.water.history[0].period)})</button>` : ''}
         <div class="sec-head mt-12"><h2>Historial de Agua</h2></div>
         ${renderHistoryList('water')}
       `;
     }
-
     return `
-      ${backTopBar()}
+      ${backTopBar('Inicio')}
       <header class="hero water">
-        <div class="hero-top">
-          <div>
-            <h1>Agua · Sedapal</h1>
-            <p class="hero-sub">${esc(state.water.period)}</p>
-          </div>
-          ${gearBtnHtml()}
-        </div>
+        <div class="hero-top"><div><h1>Agua · Sedapal</h1><p class="hero-sub">${esc(state.water.period)}</p></div>${gearBtnHtml()}</div>
         <div class="hero-stats">
           <div class="hero-stat"><small>Recibo</small><strong class="mono">${c.billAmount !== null ? fmtS(c.billAmount) : '—'}</strong></div>
           <div class="hero-stat"><small>Consumo</small><strong class="mono">${c.billM3 !== null ? fmtN(c.billM3) + ' m³' : '—'}</strong></div>
           <div class="hero-stat"><small>Lecturas</small><strong>${c.completeCount}/${c.totalCount}</strong></div>
         </div>
       </header>
-      ${renderServiceTabs()}
-      ${content}
+      ${renderServiceTabs()}${content}
     `;
   }
 
   function renderElec() {
     const c = calcElec();
     const pct = c.totalCount ? Math.round((c.completeCount / c.totalCount) * 100) : 0;
-    const igvPct = Math.round(((c.igvFactor || 1.18) - 1) * 100);
-
     let content = '';
     if (subTab === 'summary') {
       content = `
@@ -2164,42 +2033,23 @@
           <div class="row-sub mt-8">Lecturas registradas: ${c.completeCount} de ${c.totalCount} (${pct}%)</div>
           <div class="progress-wrap"><div class="progress-bar elec" style="width:${pct}%"></div></div>
         </div>
-        <div class="card">
-          <div class="row-title">Fórmula aplicada</div>
-          <div class="row-sub mt-8 mono">(lectura actual − anterior) × voltio × ${c.igvFactor}</div>
-        </div>
+        <div class="card"><div class="row-title">Fórmula</div><div class="row-sub mt-8 mono">(actual − anterior) × voltio × ${c.igvFactor}</div></div>
         ${c.errors.map((e) => `<div class="alert err">${esc(e)}</div>`).join('')}
-        ${c.warnings.map((w) => `<div class="alert warn">⚠ ${esc(w)}</div>`).join('')}
         <div class="service-grid">
-          <div class="service-card" onclick="window._setSubTab('readings')">
-            <h3>Mediciones</h3>
-            <div class="svc-unit">Lecturas en kWh</div>
-          </div>
-          <div class="service-card" onclick="window._setSubTab('bill')">
-            <h3>Tarifa / Voltio</h3>
-            <div class="svc-unit">${c.voltio !== null ? 'S/ ' + c.voltio + '/kWh' : 'Ingresar valor'}</div>
-          </div>
+          <div class="service-card" onclick="window._setSubTab('readings')"><h3>Mediciones</h3><div class="svc-unit">Lecturas en kWh</div></div>
+          <div class="service-card" onclick="window._setSubTab('bill')"><h3>Tarifa / Voltio</h3><div class="svc-unit">${c.voltio !== null ? 'S/ ' + c.voltio + '/kWh' : 'Ingresar valor'}</div></div>
         </div>
-        <div class="mt-12">
-          <button class="btn btn-elec btn-block" onclick="window._setSubTab('payments')">Ver pagos y cerrar mes</button>
-        </div>
+        <div class="mt-12"><button class="btn btn-elec btn-block" onclick="window._setSubTab('payments')">Ver pagos y cerrar mes</button></div>
       `;
     } else if (subTab === 'readings') {
       content = `
-        <div class="card">
-          <label class="field">Periodo activo
-            <input type="text" id="ePeriod" value="${esc(state.electricity.period)}" placeholder="Ej: Diciembre 2026" />
-          </label>
-        </div>
+        <div class="card"><label class="field">Periodo activo<input type="text" id="ePeriod" value="${esc(state.electricity.period)}" /></label></div>
         <div class="list-card">
           ${c.rows.length === 0 ? `<div class="empty">Agrega inquilinos en la pantalla de Inicio.</div>` :
             c.rows.map((r) => `
               <div class="row" style="cursor:pointer" onclick="window._openReading('electricity','${r.tenant.id}')">
                 <div class="row-main">
-                  <div class="row-title">
-                    ${esc(r.tenant.name)}
-                    ${r.err ? `<span class="badge err">Error</span>` : r.outlier ? `<span class="badge warn">Alto</span>` : r.consumed !== null ? `<span class="badge ok">${fmtN(r.consumed)} kWh</span>` : `<span class="badge muted">Pendiente</span>`}
-                  </div>
+                  <div class="row-title">${esc(r.tenant.name)}${r.err ? `<span class="badge err">Error</span>` : r.outlier ? `<span class="badge warn">Alto</span>` : r.consumed !== null ? `<span class="badge ok">${fmtN(r.consumed)} kWh</span>` : `<span class="badge muted">Pendiente</span>`}</div>
                   <div class="row-sub mono">Ant: ${r.prev !== null ? fmtN(r.prev) : '—'} · Act: ${r.curr !== null ? fmtN(r.curr) : '—'}</div>
                 </div>
                 <div class="svc-cta elec">Editar</div>
@@ -2210,93 +2060,48 @@
     } else if (subTab === 'bill') {
       content = `
         <div class="card">
-          <label class="field">Periodo
-            <input type="text" id="ebPeriod" value="${esc(state.electricity.period)}" />
-          </label>
-          <label class="field">Total del recibo general de luz (S/)
-            <input type="number" step="0.01" inputmode="decimal" id="ebAmount" value="${esc(state.electricity.billAmount)}" placeholder="Ej: 320.50" />
-          </label>
+          <label class="field">Periodo<input type="text" id="ebPeriod" value="${esc(state.electricity.period)}" /></label>
+          <label class="field">Total recibo general de luz (S/)<input type="number" step="0.01" inputmode="decimal" id="ebAmount" value="${esc(state.electricity.billAmount)}" /></label>
           <div class="grid-2">
-            <label class="field">Voltio (S/ por kWh)
-              <input type="number" step="0.0001" inputmode="decimal" id="ebVoltio" value="${esc(state.electricity.voltio)}" placeholder="Ej: 0.7250" />
-            </label>
-            <label class="field">Factor IGV
-              <input type="number" step="0.01" inputmode="decimal" id="ebIgv" value="${esc(state.electricity.igvFactor)}" />
-            </label>
+            <label class="field">Voltio (S/ por kWh)<input type="number" step="0.0001" inputmode="decimal" id="ebVoltio" value="${esc(state.electricity.voltio)}" /></label>
+            <label class="field">Factor IGV<input type="number" step="0.01" inputmode="decimal" id="ebIgv" value="${esc(state.electricity.igvFactor)}" /></label>
           </div>
           <button class="btn btn-elec btn-block mt-8" id="btnSaveEBill">Guardar tarifa y recibo</button>
         </div>
         <div class="card">
           <div class="row-title">Primer piso · saldo restante</div>
-          <div class="row-sub mt-8 mono">
-            Recibo general: <strong>${c.billAmount !== null ? fmtS(c.billAmount) : '—'}</strong><br/>
-            Suma inquilinos: <strong>${fmtS(c.sumTenantsAmount)}</strong><br/>
-            Restante primer piso: <strong>${c.residualAmount !== null ? fmtS(c.residualAmount) : '—'}</strong>
-          </div>
-        </div>
-        <div class="alert info">
-          Cada inquilino paga: <strong>(actual − anterior) × voltio × ${c.igvFactor}</strong> (${igvPct}% IGV). El <strong>primer piso</strong> paga el total general menos la suma de los inquilinos.
+          <div class="row-sub mt-8 mono">Recibo general: <strong>${c.billAmount !== null ? fmtS(c.billAmount) : '—'}</strong><br/>Restante primer piso: <strong>${c.residualAmount !== null ? fmtS(c.residualAmount) : '—'}</strong></div>
         </div>
       `;
-    } else if (subTab === 'payments') {
+    } else {
       content = `
         ${c.errors.map((e) => `<div class="alert err">${esc(e)}</div>`).join('')}
-        ${c.warnings.map((w) => `<div class="alert warn">⚠ ${esc(w)}</div>`).join('')}
         <div class="list-card">
           ${c.rows.map((r) => `
             <div class="row">
-              <div class="row-main">
-                <div class="row-title">${esc(r.tenant.name)}</div>
-                <div class="row-sub mono">
-                  ${r.consumed !== null ? `${fmtN(r.prev)} → ${fmtN(r.curr)} (${fmtN(r.consumed)} kWh)` : 'Falta lectura'}
-                </div>
-              </div>
+              <div class="row-main"><div class="row-title">${esc(r.tenant.name)}</div><div class="row-sub mono">${r.consumed !== null ? `${fmtN(r.prev)} → ${fmtN(r.curr)} (${fmtN(r.consumed)} kWh)` : 'Falta lectura'}</div></div>
               <div class="amount-lg mono">${c.canCalc ? fmtS(r.amount) : '—'}</div>
             </div>
           `).join('')}
-          ${c.canCalc && c.residualAmount !== null ? `
-            <div class="row" style="background:#f8fafc">
-              <div class="row-main">
-                <div class="row-title">Primer piso · compartido</div>
-                <div class="row-sub mono">Restante del recibo (${fmtS(c.billAmount)})</div>
-              </div>
-              <div class="amount-lg mono">${fmtS(c.residualAmount)}</div>
-            </div>
-          ` : ''}
+          ${c.canCalc && c.residualAmount !== null ? `<div class="row" style="background:#f8fafc"><div class="row-main"><div class="row-title">Primer piso · compartido</div><div class="row-sub mono">Restante del recibo (${fmtS(c.billAmount)})</div></div><div class="amount-lg mono">${fmtS(c.residualAmount)}</div></div>` : ''}
         </div>
-
-        <button class="btn btn-elec btn-block" ${c.canCalc ? '' : 'disabled style="opacity:0.5"'} onclick="window._openCloseMonth('electricity')">
-          Cerrar mes y preparar siguiente
-        </button>
-        ${state.electricity.history.length > 0 ? `
-          <button class="btn btn-soft btn-block mt-8" onclick="window._undoClose('electricity')">
-            ↺ Deshacer último cierre (${esc(state.electricity.history[0].period)})
-          </button>
-        ` : ''}
-
+        <button class="btn btn-elec btn-block" ${c.canCalc ? '' : 'disabled style="opacity:0.5"'} onclick="window._openCloseMonth('electricity')">Cerrar mes y preparar siguiente</button>
+        ${state.electricity.history.length ? `<button class="btn btn-soft btn-block mt-8" onclick="window._undoClose('electricity')">↺ Deshacer último cierre (${esc(state.electricity.history[0].period)})</button>` : ''}
         <div class="sec-head mt-12"><h2>Historial de Electricidad</h2></div>
         ${renderHistoryList('electricity')}
       `;
     }
-
     return `
-      ${backTopBar()}
+      ${backTopBar('Inicio')}
       <header class="hero elec">
-        <div class="hero-top">
-          <div>
-            <h1>Electricidad · Luz</h1>
-            <p class="hero-sub">${esc(state.electricity.period)}</p>
-          </div>
-          ${gearBtnHtml()}
-        </div>
+        <div class="hero-top"><div><h1>Electricidad · Luz</h1><p class="hero-sub">${esc(state.electricity.period)}</p></div>${gearBtnHtml()}</div>
         <div class="hero-stats">
           <div class="hero-stat"><small>Voltio</small><strong class="mono">${c.voltio !== null ? 'S/ ' + c.voltio : '—'}</strong></div>
           <div class="hero-stat"><small>${c.billAmount !== null ? 'Recibo' : 'Inquilinos'}</small><strong class="mono">${c.billAmount !== null ? fmtS(c.billAmount) : (c.canCalc ? fmtS(c.totalAmount) : '—')}</strong></div>
           <div class="hero-stat"><small>Lecturas</small><strong>${c.completeCount}/${c.totalCount}</strong></div>
         </div>
       </header>
-      ${renderServiceTabs()}
-      ${content}
+      ${renderServiceTabs()}${content}
     `;
   }
 
@@ -2310,39 +2115,27 @@
     else if (view === 'backup') app.innerHTML = renderBackupPage();
     else if (view === 'water') app.innerHTML = renderWater();
     else if (view === 'elec') app.innerHTML = renderElec();
+    else if (view === 'net') app.innerHTML = renderInternetPage();
+    else if (view === 'db') app.innerHTML = renderDatabasePage();
 
     const showNav = ['home', 'tenants', 'payments', 'backup'].includes(view);
     bnav.style.display = showNav ? 'block' : 'none';
-    app.style.paddingBottom = showNav ? 'calc(var(--safe-bottom) + 90px)' : 'calc(var(--safe-bottom) + 28px)';
-
+    app.style.paddingBottom = showNav ? 'calc(var(--safe-bottom) + 92px)' : 'calc(var(--safe-bottom) + 28px)';
     if (showNav) {
-      document.querySelectorAll('.bnav button').forEach((b) => {
-        b.classList.toggle('active', b.dataset.nav === view);
-      });
+      document.querySelectorAll('.bnav button').forEach((b) => b.classList.toggle('active', b.dataset.nav === view));
     }
 
     const wp = document.getElementById('wPeriod');
-    if (wp) wp.addEventListener('change', async () => {
-      state.water.period = wp.value.trim() || currentPeriodName();
-      await saveState();
-      render();
-    });
-
+    if (wp) wp.addEventListener('change', async () => { state.water.period = wp.value.trim() || currentPeriodName(); await saveState(); render(); });
     const ep = document.getElementById('ePeriod');
-    if (ep) ep.addEventListener('change', async () => {
-      state.electricity.period = ep.value.trim() || currentPeriodName();
-      await saveState();
-      render();
-    });
+    if (ep) ep.addEventListener('change', async () => { state.electricity.period = ep.value.trim() || currentPeriodName(); await saveState(); render(); });
 
     const btnW = document.getElementById('btnSaveWBill');
     if (btnW) btnW.addEventListener('click', async () => {
       state.water.period = document.getElementById('wbPeriod').value.trim() || currentPeriodName();
       state.water.billM3 = document.getElementById('wbM3').value;
       state.water.billAmount = document.getElementById('wbAmt').value;
-      await saveState();
-      toast('Recibo de Sedapal guardado');
-      render();
+      await saveState(); toast('Recibo de Sedapal guardado'); render();
     });
 
     const btnE = document.getElementById('btnSaveEBill');
@@ -2351,32 +2144,37 @@
       state.electricity.billAmount = document.getElementById('ebAmount').value;
       state.electricity.voltio = document.getElementById('ebVoltio').value;
       state.electricity.igvFactor = parseNum(document.getElementById('ebIgv').value) ?? 1.18;
-      await saveState();
-      toast('Tarifa y recibo de luz guardados');
-      render();
+      await saveState(); toast('Tarifa y recibo guardados'); render();
     });
+
+    const btnNet = document.getElementById('btnSaveNet');
+    if (btnNet) btnNet.addEventListener('click', async () => {
+      state.internet.amount = parseNum(document.getElementById('netAmountInput').value) ?? 0;
+      await saveState(); toast('Monto de Internet guardado'); render();
+    });
+
+    const dbSel = document.getElementById('dbMonthSelect');
+    if (dbSel) dbSel.addEventListener('change', () => { dbFilterMonth = dbSel.value; render(); });
   }
 
   document.querySelectorAll('.bnav button').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      view = btn.dataset.nav;
-      render();
-      window.scrollTo(0, 0);
-    });
+    btn.addEventListener('click', () => { view = btn.dataset.nav; render(); window.scrollTo(0, 0); });
   });
 
   window._closeSheet = closeSheet;
   window._openSettings = openSettingsModal;
+  window._openDatabase = () => { closeSheet(); view = 'db'; render(); window.scrollTo(0, 0); };
   window._goHome = () => { view = 'home'; render(); window.scrollTo(0, 0); };
   window._openService = (svc) => { view = svc; subTab = 'summary'; render(); window.scrollTo(0, 0); };
   window._setSubTab = (t) => { subTab = t; render(); window.scrollTo(0, 0); };
   window._openTenantModal = openTenantModal;
   window._delTenant = confirmDeleteTenant;
   window._reactivateTenant = reactivateTenant;
+  window._toggleNet = toggleTenantInternet;
   window._openReading = openReadingModal;
   window._openCloseMonth = openCloseMonthModal;
   window._undoClose = undoLastClose;
-  window._shareCombined = shareCombinedBill;
+  window._shareImage = openShareImageModal;
   window._exportBackup = exportBackup;
   window._toggleHist = (k) => { expandedHist[k] = !expandedHist[k]; render(); };
 
