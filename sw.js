@@ -1,4 +1,4 @@
-const CACHE_NAME = 'servicasa-cache-v4';
+const CACHE_NAME = 'servicasa-cache-v6';
 const ASSETS = [
   './',
   './index.html',
