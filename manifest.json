@@ -1,9 +1,23 @@
 {
-  "name": "AquaControl - Medición de agua",
+  "name": "AquaControl — Agua y Electricidad",
   "short_name": "AquaControl",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f3f6fa",
   "theme_color": "#102d46",
-  "description": "Control local de lecturas y distribución del recibo de agua."
+  "description": "Control local de lecturas y cobros de agua (Sedapal) y electricidad para iPhone.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

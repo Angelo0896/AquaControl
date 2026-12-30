@@ -1,22 +1,25 @@
-# AquaControl – primera versión
+AquaControl v2 — Agua y Electricidad (Uso local en iPhone)
+==========================================================
 
-Aplicación web instalable (PWA) para iPhone, con almacenamiento local en el navegador.
+Novedades de esta versión:
+1. Menú inicial con selector de servicio: Agua (Sedapal · m³) y Electricidad (Luz · kWh).
+2. Lista única de inquilinos compartida desde la pantalla principal (no se repite por servicio).
+3. Módulo de Electricidad independiente con la fórmula:
+   (lectura actual - lectura anterior) × valor por kWh × 1.18
+4. Almacenamiento reforzado para iPhone: IndexedDB + espejo en localStorage + migración automática desde v1.
+5. Cierre de mes inteligente: avanza el periodo automáticamente, limpia la lectura actual, guarda el detalle exacto en el historial y permite deshacer el último cierre.
+6. Alerta de consumos inusuales frente al promedio anterior y botón para enviar el cobro por WhatsApp / Compartir.
+7. Respaldo unificado JSON con botón Compartir de iOS (ideal para guardar en Archivos / iCloud Drive).
+8. Íconos para iPhone y Service Worker con limpieza automática de cachés viejas.
 
-## Incluye
-- Alta, edición y eliminación de inquilinos.
-- Lecturas anterior y actual por medidor.
-- Consumo residual asignado al primer piso.
-- Distribución proporcional del importe total del recibo.
-- Cierre mensual: las lecturas actuales pasan a ser las anteriores del siguiente mes.
-- Historial y exportación/restauración de copia JSON.
-- Caché para abrir sin conexión después de la primera carga.
-
-## Instalación en iPhone
-Esta carpeta debe publicarse primero en un alojamiento HTTPS estático (por ejemplo GitHub Pages). Después:
-1. Abre la dirección HTTPS en Safari.
-2. Pulsa Compartir.
-3. Elige “Añadir a pantalla de inicio”.
-4. Abre AquaControl desde su icono.
-
-## Importante
-Los datos se guardan localmente en el almacenamiento del navegador de ese iPhone. No se envían a un servidor. Si borras los datos de Safari, cambias de navegador o de dispositivo, puedes perderlos: exporta copias periódicas desde Pagos > Exportar copia.
+Cómo actualizar en GitHub:
+1. Sube todos los archivos de esta carpeta a la raíz de tu repositorio Angelo0896/AquaControl:
+   - index.html
+   - manifest.json
+   - sw.js
+   - icon-192.png
+   - icon-512.png
+   - apple-touch-icon.png
+   - README.txt
+2. En tu iPhone, si ya la tenías instalada, ciérrala por completo y ábrela con conexión a internet para que cargue la v2.
+3. Si ya tenías datos guardados en la v1, se migran automáticamente a la nueva estructura.
