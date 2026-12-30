@@ -33,34 +33,82 @@
       --shadow: 0 4px 16px rgba(16, 45, 70, 0.06);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --app-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-scale: 1;
+      --app-weight: 400;
+      --title-weight: 700;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-family: var(--app-font);
+      font-weight: var(--app-weight);
+      font-size: calc(15px * var(--font-scale));
       background: var(--bg);
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.38;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-bold {
+      --app-weight: 600;
+      --title-weight: 800;
     }
 
     .app {
       max-width: 620px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 88px);
+      padding: calc(var(--safe-top) + 10px) 14px calc(var(--safe-bottom) + 90px);
     }
+
+    /* Native-style Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 38px;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .nav-back {
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 8px 6px 0;
+      cursor: pointer;
+    }
+    .nav-back svg { width: 22px; height: 22px; }
+    .gear-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .gear-btn svg { width: 20px; height: 20px; }
 
     /* Header */
     .hero {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
       border-radius: 20px;
-      padding: 18px 18px 16px;
+      padding: 16px 16px 15px;
       box-shadow: 0 10px 24px rgba(16, 45, 70, 0.16);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero.water {
       background: linear-gradient(135deg, #102d46 0%, #1d6fa3 100%);
@@ -79,6 +127,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
     .brand-icon {
       width: 38px;
@@ -89,22 +138,22 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .brand h1 {
+    .brand h1, .hero h1 {
       margin: 0;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: var(--title-weight);
       letter-spacing: -0.02em;
     }
     .hero-sub {
-      margin: 3px 0 0;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.82);
+      margin: 2px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: rgba(255, 255, 255, 0.84);
     }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11px;
+      font-size: calc(11px * var(--font-scale));
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
@@ -112,32 +161,29 @@
       color: #fff;
       margin-top: 10px;
     }
-    .back-btn {
-      border: 0;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: 12px;
+      padding-top: 11px;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
     .hero-stat small {
       display: block;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.74);
+      font-size: calc(10.5px * var(--font-scale));
+      color: rgba(255, 255, 255, 0.78);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .hero-stat strong {
-      font-size: 15px;
-      font-weight: 700;
+      display: block;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: var(--title-weight);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Section Headers */
@@ -145,18 +191,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 18px 2px 10px;
+      margin: 16px 2px 9px;
       gap: 8px;
     }
     .sec-head h2 {
       margin: 0;
-      font-size: 17px;
-      font-weight: 700;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: var(--title-weight);
       letter-spacing: -0.01em;
     }
     .sec-sub {
-      margin: -6px 2px 10px;
-      font-size: 13px;
+      margin: -5px 2px 9px;
+      font-size: calc(12.5px * var(--font-scale));
       color: var(--muted);
     }
 
@@ -164,24 +210,24 @@
     .service-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 11px;
     }
     .service-card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 16px 14px;
+      padding: 15px 10px;
       text-align: center;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: transform 0.12s ease;
+      min-width: 0;
     }
     .service-card:active { transform: scale(0.98); }
     .svc-icon {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      margin: 0 auto 10px;
+      margin: 0 auto 9px;
       display: grid;
       place-items: center;
     }
@@ -189,27 +235,34 @@
     .svc-icon.elec { background: var(--amber-soft); color: var(--amber); }
     .service-card h3 {
       margin: 0;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: var(--title-weight);
     }
     .svc-unit {
-      font-size: 12px;
+      font-size: calc(11.5px * var(--font-scale));
       color: var(--muted);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .svc-meta {
-      font-size: 12px;
+      font-size: calc(11.5px * var(--font-scale));
       color: var(--text);
-      margin: 10px 0 12px;
+      margin: 8px 0 10px;
       font-weight: 500;
-      min-height: 18px;
+      min-height: 17px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .svc-cta {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: calc(12px * var(--font-scale));
       font-weight: 700;
+      white-space: nowrap;
     }
     .svc-cta.water { background: var(--blue-soft); color: #0c6aa5; }
     .svc-cta.elec { background: var(--amber-soft); color: #b45309; }
@@ -219,7 +272,7 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 13px 14px;
       box-shadow: var(--shadow);
       margin-bottom: 12px;
     }
@@ -236,19 +289,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 13px 14px;
+      padding: 12px 13px;
       border-bottom: 1px solid var(--line);
     }
     .row:last-child { border-bottom: 0; }
     .row-main { min-width: 0; flex: 1; }
     .row-title {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: calc(14.5px * var(--font-scale));
+      font-weight: var(--title-weight);
       color: var(--text);
       word-break: break-word;
     }
     .row-sub {
-      font-size: 12.5px;
+      font-size: calc(12px * var(--font-scale));
       color: var(--muted);
       margin-top: 2px;
     }
@@ -259,12 +312,52 @@
       flex-shrink: 0;
     }
 
+    /* Combined Payment Card */
+    .pay-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+    .pay-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .pay-cell small {
+      display: block;
+      font-size: calc(10.5px * var(--font-scale));
+      color: var(--muted);
+    }
+    .pay-cell strong {
+      display: block;
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: var(--title-weight);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pay-cell.total strong { color: var(--navy); }
+
     /* Buttons */
     .btn {
       border: 0;
       border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: calc(13.5px * var(--font-scale));
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -280,15 +373,17 @@
     .btn-soft { background: #e8eef4; color: var(--navy); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); }
     .btn-ok { background: var(--ok-soft); color: var(--ok); }
-    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 10px; }
+    .btn-sm { padding: 6px 10px; font-size: calc(12px * var(--font-scale)); border-radius: 10px; }
     .link-btn {
       border: 0;
       background: transparent;
       color: #0c6aa5;
-      font-size: 14px;
+      font-family: inherit;
+      font-size: calc(13.5px * var(--font-scale));
       font-weight: 700;
       padding: 4px 6px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .icon-btn {
       width: 34px;
@@ -301,30 +396,64 @@
       place-items: center;
       cursor: pointer;
       font-size: 15px;
+      flex-shrink: 0;
     }
     .icon-btn.del { color: var(--danger); background: #fff5f5; border-color: #fecaca; }
 
     /* Tabs */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
       background: #e9eff5;
       padding: 4px;
       border-radius: 13px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
     .tab {
       border: 0;
       background: transparent;
-      padding: 8px 4px;
+      font-family: inherit;
+      padding: 8px 3px;
       border-radius: 10px;
-      font-size: 12.5px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(16, 45, 70, 0.08);
+    }
+
+    /* Segmented control for font settings */
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #eef2f6;
+      padding: 4px;
+      border-radius: 12px;
+      margin-top: 6px;
+    }
+    .seg.two { grid-template-columns: repeat(2, 1fr); }
+    .seg.four { grid-template-columns: repeat(2, 1fr); }
+    .seg button {
+      border: 0;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
     }
-    .tab.active {
+    .seg button.active {
       background: #fff;
       color: var(--navy);
       box-shadow: 0 2px 6px rgba(16, 45, 70, 0.08);
@@ -333,12 +462,12 @@
     /* Forms */
     label.field {
       display: block;
-      font-size: 12.5px;
+      font-size: calc(12px * var(--font-scale));
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 10px;
     }
-    label.field input, label.field select {
+    label.field input {
       display: block;
       width: 100%;
       margin-top: 5px;
@@ -355,10 +484,6 @@
       border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(41, 153, 219, 0.16);
     }
-    label.field input[readonly] {
-      background: #f1f5f9;
-      color: #475569;
-    }
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -369,8 +494,8 @@
     .alert {
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 13px;
-      margin-bottom: 12px;
+      font-size: calc(12.5px * var(--font-scale));
+      margin-bottom: 11px;
     }
     .alert.warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .alert.err { background: var(--danger-soft); color: var(--danger); border: 1px solid #fca5a5; }
@@ -379,11 +504,12 @@
 
     .badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       vertical-align: middle;
+      margin-left: 4px;
     }
     .badge.ok { background: var(--ok-soft); color: var(--ok); }
     .badge.warn { background: var(--amber-soft); color: #92400e; }
@@ -418,14 +544,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
+      padding: 12px 13px;
       cursor: pointer;
+      gap: 8px;
     }
     .hist-body {
       border-top: 1px solid var(--line);
       background: #f8fafc;
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 10px 13px;
+      font-size: calc(12.5px * var(--font-scale));
     }
     .hist-row {
       display: flex;
@@ -436,41 +563,43 @@
     }
     .hist-row:last-child { border-bottom: 0; }
 
-    /* Bottom nav */
+    /* Bottom nav (4 items) */
     .bnav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
-      padding: 8px 12px calc(var(--safe-bottom) + 8px);
+      padding: 7px 8px calc(var(--safe-bottom) + 7px);
       z-index: 20;
     }
     .bnav-inner {
       max-width: 620px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
     .bnav button {
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 11.5px;
+      font-family: inherit;
+      font-size: 11px;
       font-weight: 600;
-      padding: 4px;
+      padding: 4px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .bnav button.active { color: var(--navy); }
-    .bnav svg { width: 22px; height: 22px; }
+    .bnav svg { width: 21px; height: 21px; }
 
     /* Modal bottom sheet */
     .backdrop {
@@ -526,15 +655,16 @@
 
     .empty {
       text-align: center;
-      padding: 24px 16px;
+      padding: 22px 14px;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: calc(13px * var(--font-scale));
     }
     .amount-lg {
-      font-size: 16px;
-      font-weight: 800;
+      font-size: calc(14.5px * var(--font-scale));
+      font-weight: var(--title-weight);
       color: var(--navy);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .mono { font-variant-numeric: tabular-nums; }
     .mt-8 { margin-top: 8px; }
@@ -553,6 +683,10 @@
       <button type="button" data-nav="tenants">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span>Inquilinos</span>
+      </button>
+      <button type="button" data-nav="payments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Pagos</span>
       </button>
       <button type="button" data-nav="backup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg>
@@ -582,13 +716,19 @@
     'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'
   ];
 
+  const FONTS = {
+    system: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif',
+    rounded: 'ui-rounded, "SF Pro Rounded", "Avenir Next Rounded", "Nunito", sans-serif',
+    mono: 'ui-monospace, "SF Mono", Menlo, Monaco, monospace',
+    serif: 'ui-serif, Georgia, "Times New Roman", serif'
+  };
+
   // ---------- Helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 
   const uid = () => 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-
   const fmtS = (n) => 'S/ ' + (Number(n) || 0).toFixed(2);
   const fmtN = (n, d = 2) => {
     const v = Number(n);
@@ -648,23 +788,28 @@
   function defaultState() {
     const p = currentPeriodName();
     return {
-      version: 2,
-      tenants: [], // { id, name, active: true, note: '' }
+      version: 3,
+      tenants: [],
       lastBackupAt: null,
+      uiPrefs: {
+        fontFamily: 'system', // system | rounded | serif | mono
+        fontSize: 'normal',   // small | normal | large
+        bold: false
+      },
       water: {
         period: p,
         billM3: '',
         billAmount: '',
-        readings: {}, // tenantId: { previous: number|null, current: number|null }
-        history: []   // newest first
+        readings: {},
+        history: []
       },
       electricity: {
         period: p,
-        voltio: '',     // valor por kWh
+        voltio: '',
         igvFactor: 1.18,
-        billAmount: '', // monto total del recibo general (S/)
-        readings: {},   // tenantId: { previous: number|null, current: number|null }
-        history: []     // newest first
+        billAmount: '',
+        readings: {},
+        history: []
       }
     };
   }
@@ -675,8 +820,7 @@
     st.tenants = tenants.map((t) => ({
       id: t.id || uid(),
       name: String(t.name || 'Inquilino').trim(),
-      active: true,
-      note: ''
+      active: true
     }));
     st.water.period = v1.period || currentPeriodName();
     st.water.billM3 = v1.billM3 ?? '';
@@ -696,19 +840,22 @@
 
   function normalizeState(raw) {
     if (!raw || typeof raw !== 'object') return defaultState();
-    if (!raw.water && Array.isArray(raw.tenants)) {
-      return migrateV1(raw);
-    }
+    if (!raw.water && Array.isArray(raw.tenants)) return migrateV1(raw);
     const base = defaultState();
     base.tenants = Array.isArray(raw.tenants)
       ? raw.tenants.map((t) => ({
           id: t.id || uid(),
           name: String(t.name || 'Inquilino').trim(),
-          active: t.active !== false,
-          note: String(t.note || '')
+          active: t.active !== false
         }))
       : [];
     base.lastBackupAt = raw.lastBackupAt || null;
+
+    if (raw.uiPrefs && typeof raw.uiPrefs === 'object') {
+      base.uiPrefs.fontFamily = FONTS[raw.uiPrefs.fontFamily] ? raw.uiPrefs.fontFamily : 'system';
+      base.uiPrefs.fontSize = ['small', 'normal', 'large'].includes(raw.uiPrefs.fontSize) ? raw.uiPrefs.fontSize : 'normal';
+      base.uiPrefs.bold = !!raw.uiPrefs.bold;
+    }
 
     if (raw.water && typeof raw.water === 'object') {
       base.water.period = raw.water.period || currentPeriodName();
@@ -726,6 +873,14 @@
       base.electricity.history = Array.isArray(raw.electricity.history) ? raw.electricity.history : [];
     }
     return base;
+  }
+
+  function applyUiPrefs() {
+    const prefs = state.uiPrefs || { fontFamily: 'system', fontSize: 'normal', bold: false };
+    document.documentElement.style.setProperty('--app-font', FONTS[prefs.fontFamily] || FONTS.system);
+    const scaleMap = { small: '0.92', normal: '1', large: '1.08' };
+    document.documentElement.style.setProperty('--font-scale', scaleMap[prefs.fontSize] || '1');
+    document.body.classList.toggle('is-bold', !!prefs.bold);
   }
 
   // ---------- Storage (IndexedDB + localStorage mirror) ----------
@@ -765,9 +920,9 @@
   }
 
   let state = defaultState();
-  let view = 'home';        // 'home' | 'tenants' | 'backup' | 'water' | 'elec'
+  let view = 'home';        // 'home' | 'tenants' | 'payments' | 'backup' | 'water' | 'elec'
   let subTab = 'summary';   // 'summary' | 'readings' | 'bill' | 'payments'
-  let expandedHist = {};    // { key: boolean }
+  let expandedHist = {};
   let storagePersistent = false;
 
   async function initStorage() {
@@ -778,17 +933,13 @@
     } catch {}
 
     let loaded = null;
-    try {
-      loaded = await idbGet();
-    } catch {}
-
+    try { loaded = await idbGet(); } catch {}
     if (!loaded) {
       try {
         const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
         if (rawV2) loaded = JSON.parse(rawV2);
       } catch {}
     }
-
     if (!loaded) {
       try {
         const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
@@ -802,17 +953,14 @@
     state = normalizeState(loaded);
     syncPreviousFromHistoryIfEmpty('water');
     syncPreviousFromHistoryIfEmpty('electricity');
+    applyUiPrefs();
     await saveState();
     render();
   }
 
   async function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state));
-    } catch {}
-    try {
-      await idbSet(state);
-    } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state)); } catch {}
+    try { await idbSet(state); } catch {}
   }
 
   function activeTenants() {
@@ -831,9 +979,7 @@
     for (const h of hist) {
       const items = h.items || h.details || [];
       const found = items.find((x) => x.tenantId === tenantId);
-      if (found && Number.isFinite(Number(found.current))) {
-        return Number(found.current);
-      }
+      if (found && Number.isFinite(Number(found.current))) return Number(found.current);
     }
     return null;
   }
@@ -852,8 +998,7 @@
     const hist = state[svc].history || [];
     const vals = [];
     for (const h of hist) {
-      const items = h.items || [];
-      const f = items.find((x) => x.tenantId === tenantId);
+      const f = (h.items || []).find((x) => x.tenantId === tenantId);
       if (f && Number.isFinite(Number(f.consumed)) && Number(f.consumed) >= 0) {
         vals.push(Number(f.consumed));
       }
@@ -919,9 +1064,8 @@
       let assigned = 0;
       concepts.forEach((c, idx) => {
         let amt = 0;
-        if (idx === concepts.length - 1) {
-          amt = round2(billAmount - assigned);
-        } else {
+        if (idx === concepts.length - 1) amt = round2(billAmount - assigned);
+        else {
           amt = round2((c.m3 / billM3) * billAmount);
           assigned = round2(assigned + amt);
         }
@@ -1020,7 +1164,75 @@
     if (e.target === backdrop) closeSheet();
   });
 
-  // ---------- Tenant Modal ----------
+  // ---------- Font Settings Modal (Gear icon) ----------
+  function openSettingsModal() {
+    const p = state.uiPrefs;
+    openSheet(`
+      <div class="sheet-head">
+        <h3>Formato de letra</h3>
+        <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
+      </div>
+      <div style="margin-bottom:14px">
+        <div class="row-sub" style="font-weight:600">Tipo de letra</div>
+        <div class="seg four" id="segFont">
+          <button type="button" data-val="system" class="${p.fontFamily === 'system' ? 'active' : ''}">Sistema</button>
+          <button type="button" data-val="rounded" class="${p.fontFamily === 'rounded' ? 'active' : ''}">Redondeada</button>
+          <button type="button" data-val="serif" class="${p.fontFamily === 'serif' ? 'active' : ''}">Clásica</button>
+          <button type="button" data-val="mono" class="${p.fontFamily === 'mono' ? 'active' : ''}">Numérica</button>
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <div class="row-sub" style="font-weight:600">Tamaño de letra</div>
+        <div class="seg" id="segSize">
+          <button type="button" data-val="small" class="${p.fontSize === 'small' ? 'active' : ''}">Pequeña</button>
+          <button type="button" data-val="normal" class="${p.fontSize === 'normal' ? 'active' : ''}">Normal</button>
+          <button type="button" data-val="large" class="${p.fontSize === 'large' ? 'active' : ''}">Grande</button>
+        </div>
+      </div>
+      <div style="margin-bottom:16px">
+        <div class="row-sub" style="font-weight:600">Grosor</div>
+        <div class="seg two" id="segBold">
+          <button type="button" data-val="0" class="${!p.bold ? 'active' : ''}">Normal</button>
+          <button type="button" data-val="1" class="${p.bold ? 'active' : ''}">Negrita</button>
+        </div>
+      </div>
+      <div class="card" style="background:#f8fafc;margin-bottom:12px">
+        <div class="row-title">Vista previa: S/ 145.80</div>
+        <div class="row-sub">Agua: S/ 45.00 · Luz: S/ 100.80</div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="window._closeSheet()">Listo</button>
+    `);
+
+    document.querySelectorAll('#segFont button').forEach((b) => {
+      b.addEventListener('click', async () => {
+        state.uiPrefs.fontFamily = b.dataset.val;
+        applyUiPrefs();
+        await saveState();
+        openSettingsModal();
+        render();
+      });
+    });
+    document.querySelectorAll('#segSize button').forEach((b) => {
+      b.addEventListener('click', async () => {
+        state.uiPrefs.fontSize = b.dataset.val;
+        applyUiPrefs();
+        await saveState();
+        openSettingsModal();
+        render();
+      });
+    });
+    document.querySelectorAll('#segBold button').forEach((b) => {
+      b.addEventListener('click', async () => {
+        state.uiPrefs.bold = b.dataset.val === '1';
+        applyUiPrefs();
+        await saveState();
+        openSettingsModal();
+        render();
+      });
+    });
+  }
+
+  // ---------- Tenant Modal (Simplified: Name + initial readings only) ----------
   function openTenantModal(editId = null) {
     const t = editId ? state.tenants.find((x) => x.id === editId) : null;
     openSheet(`
@@ -1029,45 +1241,40 @@
         <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
       </div>
       <form id="tenantForm">
-        <label class="field">Nombre / piso o departamento
-          <input type="text" id="tName" value="${esc(t ? t.name : '')}" placeholder="Ej: Piso 2 — Dep. A" required />
-        </label>
-        <label class="field">Nota opcional (medidor, teléfono, etc.)
-          <input type="text" id="tNote" value="${esc(t ? t.note : '')}" placeholder="Ej: Medidor derecho" />
+        <label class="field">Nombre
+          <input type="text" id="tName" value="${esc(t ? t.name : '')}" placeholder="Ej: Carlos" required />
         </label>
         ${!t ? `
           <div class="grid-2">
-            <label class="field">Lectura inicial Agua (m³)
+            <label class="field">Medición inicial Agua (m³)
               <input type="number" step="0.01" inputmode="decimal" id="tInitW" placeholder="Opcional" />
             </label>
-            <label class="field">Lectura inicial Luz (kWh)
+            <label class="field">Medición inicial Luz (kWh)
               <input type="number" step="0.01" inputmode="decimal" id="tInitE" placeholder="Opcional" />
             </label>
           </div>
         ` : ''}
         <div class="btn-row mt-12">
           <button type="button" class="btn btn-soft" onclick="window._closeSheet()">Cancelar</button>
-          <button type="submit" class="btn btn-primary">${t ? 'Guardar cambios' : 'Agregar'}</button>
+          <button type="submit" class="btn btn-primary">${t ? 'Guardar' : 'Agregar'}</button>
         </div>
       </form>
     `);
     document.getElementById('tenantForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('tName').value.trim();
-      const note = document.getElementById('tNote').value.trim();
       if (!name) return;
       if (t) {
         t.name = name;
-        t.note = note;
         toast('Inquilino actualizado');
       } else {
         const id = uid();
-        state.tenants.push({ id, name, active: true, note });
+        state.tenants.push({ id, name, active: true });
         const initW = parseNum(document.getElementById('tInitW').value);
         const initE = parseNum(document.getElementById('tInitE').value);
         state.water.readings[id] = { previous: initW, current: null };
         state.electricity.readings[id] = { previous: initE, current: null };
-        toast('Inquilino agregado para Agua y Luz');
+        toast('Inquilino agregado');
       }
       await saveState();
       closeSheet();
@@ -1087,8 +1294,8 @@
       </div>
       <p style="font-size:14px;color:var(--muted);margin-top:0">
         ${hasHist
-          ? `<strong>${esc(t.name)}</strong> ya aparece en meses cerrados. Al desactivarlo dejará de salir en las mediciones nuevas, pero <strong>se conservará su historial</strong>.`
-          : `¿Seguro que quieres eliminar a <strong>${esc(t.name)}</strong> de Agua y Electricidad?`}
+          ? `<strong>${esc(t.name)}</strong> ya aparece en meses cerrados. Al desactivarlo dejará de salir en las mediciones nuevas, pero se conservará su historial.`
+          : `¿Seguro que quieres eliminar a <strong>${esc(t.name)}</strong>?`}
       </p>
       <div class="btn-row mt-12">
         <button class="btn btn-soft" onclick="window._closeSheet()">Cancelar</button>
@@ -1098,7 +1305,7 @@
     document.getElementById('btnDoDel').addEventListener('click', async () => {
       if (hasHist) {
         t.active = false;
-        toast('Inquilino desactivado (historial intacto)');
+        toast('Inquilino desactivado');
       } else {
         state.tenants = state.tenants.filter((x) => x.id !== id);
         delete state.water.readings[id];
@@ -1138,7 +1345,7 @@
       </div>
       <form id="readingForm">
         <label class="field">Lectura anterior (${unit})
-          ${lastHist !== null ? `<span class="badge ok" style="margin-left:6px">Ref. mes pasado: ${fmtN(lastHist)}</span>` : ''}
+          ${lastHist !== null ? `<span class="badge ok">Ref: ${fmtN(lastHist)}</span>` : ''}
           <input type="number" step="0.01" inputmode="decimal" id="rPrev" value="${esc(prevVal)}" placeholder="Ej: 120.50" />
         </label>
         <label class="field">Lectura actual (${unit})
@@ -1169,9 +1376,7 @@
           if (svc === 'electricity') {
             const v = parseNum(state.electricity.voltio);
             const igv = parseNum(state.electricity.igvFactor) ?? 1.18;
-            if (v !== null && v > 0) {
-              extra = ` → ${fmtS(round2(cons * v * igv))}`;
-            }
+            if (v !== null && v > 0) extra = ` → ${fmtS(round2(cons * v * igv))}`;
           }
           preview.className = 'alert ok';
           preview.style.display = 'block';
@@ -1208,12 +1413,12 @@
     const period = state[svc].period.trim();
     const nextP = nextPeriodName(period);
 
-    if (!isWater && !calc.canCalc) {
-      toast('Completa todas las lecturas y el valor por kWh');
-      return;
-    }
     if (isWater && !calc.canCalcBill) {
       toast('Completa todas las lecturas y el recibo de Sedapal');
+      return;
+    }
+    if (!isWater && !calc.canCalc) {
+      toast('Completa todas las lecturas y el valor por kWh');
       return;
     }
     if (state[svc].history.some((h) => h.period.toLowerCase() === period.toLowerCase())) {
@@ -1228,9 +1433,9 @@
         <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
       </div>
       <div class="alert info">
-        Se guardará <strong>${esc(period)}</strong> (${fmtS(total)}) en el historial con las lecturas exactas de cada inquilino.
+        Se guardará <strong>${esc(period)}</strong> (${fmtS(total)}) en el historial con las lecturas exactas.
         <br/><br/>
-        Luego la app avanzará automáticamente a <strong>${esc(nextP)}</strong> y moverá las lecturas actuales como <strong>lecturas anteriores</strong>.
+        Luego la app avanzará a <strong>${esc(nextP)}</strong> y moverá las lecturas actuales como <strong>lecturas anteriores</strong>.
       </div>
       <div class="btn-row mt-12">
         <button class="btn btn-soft" onclick="window._closeSheet()">Cancelar</button>
@@ -1240,7 +1445,7 @@
 
     document.getElementById('btnConfirmClose').addEventListener('click', async () => {
       if (isWater) {
-        const entry = {
+        state.water.history.unshift({
           id: 'h_' + Date.now(),
           period,
           closedAt: new Date().toISOString(),
@@ -1257,9 +1462,7 @@
             consumed: r.consumed,
             amount: r.amount
           }))
-        };
-        state.water.history.unshift(entry);
-        // Move current -> previous, clear current
+        });
         calc.rows.forEach((r) => {
           state.water.readings[r.tenant.id] = { previous: r.curr, current: null };
         });
@@ -1267,7 +1470,7 @@
         state.water.billM3 = '';
         state.water.billAmount = '';
       } else {
-        const entry = {
+        state.electricity.history.unshift({
           id: 'h_' + Date.now(),
           period,
           closedAt: new Date().toISOString(),
@@ -1288,8 +1491,7 @@
             igv: r.igv,
             amount: r.amount
           }))
-        };
-        state.electricity.history.unshift(entry);
+        });
         calc.rows.forEach((r) => {
           state.electricity.readings[r.tenant.id] = { previous: r.curr, current: null };
         });
@@ -1299,7 +1501,6 @@
       }
       await saveState();
       render();
-      // Backup reminder right after closing
       openSheet(`
         <div class="sheet-head">
           <h3>Mes cerrado</h3>
@@ -1309,7 +1510,7 @@
           <strong>${esc(period)}</strong> guardado en el historial. Ahora el periodo activo es <strong>${esc(nextP)}</strong>.
         </div>
         <p style="font-size:14px;color:var(--muted)">
-          ¿Quieres guardar una copia de seguridad en <strong>Archivos / iCloud Drive</strong> para asegurar tu historial?
+          ¿Quieres guardar una copia de seguridad en <strong>Archivos / iCloud Drive</strong>?
         </p>
         <div class="btn-row mt-12">
           <button class="btn btn-soft" onclick="window._closeSheet()">Ahora no</button>
@@ -1333,7 +1534,7 @@
         <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
       </div>
       <p style="font-size:14px;color:var(--muted);margin-top:0">
-        Se restaurará el periodo <strong>${esc(last.period)}</strong> como mes activo con sus lecturas originales y se quitará del historial.
+        Se restaurará el periodo <strong>${esc(last.period)}</strong> como mes activo con sus lecturas originales.
       </p>
       <div class="btn-row mt-12">
         <button class="btn btn-soft" onclick="window._closeSheet()">Cancelar</button>
@@ -1366,48 +1567,45 @@
     });
   }
 
-  // ---------- Share / WhatsApp ----------
-  async function shareTenantBill(svc, tenantId) {
-    const isWater = svc === 'water';
-    const calc = isWater ? calcWater() : calcElec();
-    const row = calc.rows.find((r) => r.tenant.id === tenantId);
-    if (!row) return;
-    const unit = isWater ? 'm³' : 'kWh';
-    let msg = '';
-    if (isWater) {
-      msg = `💧 *Recibo de Agua (${state.water.period})*\n` +
-            `Inquilino: ${row.tenant.name}\n` +
-            `Lectura anterior: ${fmtN(row.prev)} ${unit}\n` +
-            `Lectura actual: ${fmtN(row.curr)} ${unit}\n` +
-            `Consumo: ${fmtN(row.consumed)} ${unit}\n` +
-            `*Total a pagar: ${fmtS(row.amount)}*`;
-    } else {
-      const igvPct = Math.round(((calc.igvFactor || 1.18) - 1) * 100);
-      msg = `⚡ *Recibo de Electricidad (${state.electricity.period})*\n` +
-            `Inquilino: ${row.tenant.name}\n` +
-            `Lectura anterior: ${fmtN(row.prev)} ${unit}\n` +
-            `Lectura actual: ${fmtN(row.curr)} ${unit}\n` +
-            `Consumo: ${fmtN(row.consumed)} ${unit}\n` +
-            `Valor por kWh: S/ ${calc.voltio}\n` +
-            `Subtotal: ${fmtS(row.subtotal)} + IGV (${igvPct}%): ${fmtS(row.igv)}\n` +
-            `*Total a pagar: ${fmtS(row.amount)}*`;
-    }
+  // ---------- Combined WhatsApp Share (clean & short) ----------
+  async function shareCombinedBill(tenantId) {
+    const t = state.tenants.find((x) => x.id === tenantId);
+    if (!t) return;
+    const wCalc = calcWater();
+    const eCalc = calcElec();
+    const wRow = wCalc.rows.find((r) => r.tenant.id === tenantId);
+    const eRow = eCalc.rows.find((r) => r.tenant.id === tenantId);
+
+    const wAmt = wCalc.canCalcBill && wRow ? wRow.amount : null;
+    const eAmt = eCalc.canCalc && eRow ? eRow.amount : null;
+    const total = round2((wAmt ?? 0) + (eAmt ?? 0));
+
+    const lines = [
+      `Inquilino: ${t.name}`,
+      `Agua: ${wAmt !== null ? fmtS(wAmt) : 'Pendiente'}`,
+      `Luz: ${eAmt !== null ? fmtS(eAmt) : 'Pendiente'}`,
+      `Total: ${fmtS(total)}`
+    ];
+    const msg = lines.join('\n');
+
     try {
       if (navigator.share) {
         await navigator.share({ text: msg });
         return;
       }
-    } catch {}
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
     try {
       await navigator.clipboard.writeText(msg);
       toast('Resumen copiado para WhatsApp');
     } catch {
       openSheet(`
         <div class="sheet-head">
-          <h3>Resumen para enviar</h3>
+          <h3>Resumen para compartir</h3>
           <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
         </div>
-        <textarea style="width:100%;height:160px;border-radius:12px;border:1px solid var(--line);padding:10px;font-size:14px">${esc(msg)}</textarea>
+        <textarea style="width:100%;height:130px;border-radius:12px;border:1px solid var(--line);padding:10px;font-size:15px">${esc(msg)}</textarea>
       `);
     }
   }
@@ -1420,7 +1618,6 @@
     const filename = `AquaControl-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
     const blob = new Blob([json], { type: 'application/json' });
 
-    // iOS Web Share API with file (saves straight to Files / iCloud Drive)
     try {
       const file = new File([blob], filename, { type: 'application/json' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -1434,10 +1631,7 @@
         return;
       }
     } catch (e) {
-      if (e && e.name === 'AbortError') {
-        render();
-        return;
-      }
+      if (e && e.name === 'AbortError') { render(); return; }
     }
 
     const url = URL.createObjectURL(blob);
@@ -1461,12 +1655,12 @@
       try {
         const parsed = JSON.parse(String(reader.result));
         if (!parsed || typeof parsed !== 'object') throw new Error('Formato inválido');
-        const next = normalizeState(parsed);
-        state = next;
+        state = normalizeState(parsed);
         syncPreviousFromHistoryIfEmpty('water');
         syncPreviousFromHistoryIfEmpty('electricity');
+        applyUiPrefs();
         await saveState();
-        toast('Respaldo restaurado correctamente');
+        toast('Respaldo restaurado');
         render();
       } catch {
         toast('El archivo no es un respaldo válido');
@@ -1474,6 +1668,26 @@
     };
     reader.readAsText(file);
   });
+
+  // ---------- Components ----------
+  function gearBtnHtml() {
+    return `
+      <button class="gear-btn" type="button" title="Formato de letra" onclick="window._openSettings()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    `;
+  }
+
+  function backTopBar() {
+    return `
+      <div class="topbar">
+        <button class="nav-back" type="button" onclick="window._goHome()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Inicio</span>
+        </button>
+      </div>
+    `;
+  }
 
   // ---------- Views ----------
   function renderHome() {
@@ -1484,11 +1698,11 @@
 
     const wSummary = wCalc.canCalcBill
       ? `${state.water.period} · ${fmtS(wCalc.billAmount)}`
-      : `${state.water.period} · ${wCalc.completeCount}/${wCalc.totalCount} lect.`;
+      : `${wCalc.completeCount}/${wCalc.totalCount} lecturas`;
 
     const eSummary = eCalc.canCalc
       ? `${state.electricity.period} · ${fmtS(eCalc.totalAmount)}`
-      : `${state.electricity.period} · ${eCalc.completeCount}/${eCalc.totalCount} lect.`;
+      : `${eCalc.completeCount}/${eCalc.totalCount} lecturas`;
 
     return `
       <header class="hero">
@@ -1505,6 +1719,7 @@
               <p class="hero-sub">Control de servicios en tu iPhone</p>
             </div>
           </div>
+          ${gearBtnHtml()}
         </div>
         <div class="pill">● Solo en este dispositivo${bDays !== null && bDays > 35 ? ' · Respalda tus datos' : ''}</div>
       </header>
@@ -1515,7 +1730,7 @@
       <div class="service-grid">
         <div class="service-card" onclick="window._openService('water')">
           <div class="svc-icon water">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
           </div>
           <h3>Agua</h3>
           <div class="svc-unit">Sedapal · m³</div>
@@ -1525,7 +1740,7 @@
 
         <div class="service-card" onclick="window._openService('elec')">
           <div class="svc-icon elec">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <h3>Electricidad</h3>
           <div class="svc-unit">Luz · kWh</div>
@@ -1548,7 +1763,6 @@
           <div class="row">
             <div class="row-main">
               <div class="row-title">${esc(t.name)}</div>
-              ${t.note ? `<div class="row-sub">${esc(t.note)}</div>` : ''}
             </div>
             <div class="row-actions">
               <button class="icon-btn" title="Editar" onclick="window._openTenantModal('${t.id}')">✎</button>
@@ -1560,6 +1774,79 @@
     `;
   }
 
+  function renderGlobalPayments() {
+    const wCalc = calcWater();
+    const eCalc = calcElec();
+    const tenants = activeTenants();
+
+    return `
+      <header class="hero">
+        <div class="hero-top">
+          <div>
+            <h1>Pagos</h1>
+            <p class="hero-sub">Resumen combinado de Agua y Luz por inquilino</p>
+          </div>
+          ${gearBtnHtml()}
+        </div>
+      </header>
+
+      ${tenants.length === 0 ? `
+        <div class="card empty">No hay inquilinos registrados todavía.</div>
+      ` : tenants.map((t) => {
+        const wRow = wCalc.rows.find((r) => r.tenant.id === t.id);
+        const eRow = eCalc.rows.find((r) => r.tenant.id === t.id);
+        const wAmt = wCalc.canCalcBill && wRow ? wRow.amount : null;
+        const eAmt = eCalc.canCalc && eRow ? eRow.amount : null;
+        const hasAny = wAmt !== null || eAmt !== null;
+        const total = round2((wAmt ?? 0) + (eAmt ?? 0));
+        return `
+          <div class="pay-card">
+            <div class="pay-card-head">
+              <div class="row-title">${esc(t.name)}</div>
+              <button class="btn btn-sm btn-primary" ${hasAny ? '' : 'disabled style="opacity:0.45"'} onclick="window._shareCombined('${t.id}')">
+                Compartir ↗
+              </button>
+            </div>
+            <div class="pay-grid">
+              <div class="pay-cell">
+                <small>Agua</small>
+                <strong>${wAmt !== null ? fmtS(wAmt) : '—'}</strong>
+              </div>
+              <div class="pay-cell">
+                <small>Luz</small>
+                <strong>${eAmt !== null ? fmtS(eAmt) : '—'}</strong>
+              </div>
+              <div class="pay-cell total">
+                <small>Total</small>
+                <strong>${hasAny ? fmtS(total) : '—'}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+
+      ${(wCalc.canCalcBill && wCalc.residualM3 > 0) || (eCalc.canCalc && eCalc.residualAmount !== null) ? `
+        <div class="sec-head"><h2>Primer piso · compartido</h2></div>
+        <div class="pay-card">
+          <div class="pay-grid">
+            <div class="pay-cell">
+              <small>Agua</small>
+              <strong>${wCalc.canCalcBill && wCalc.residualM3 > 0 ? fmtS(wCalc.residualAmount) : '—'}</strong>
+            </div>
+            <div class="pay-cell">
+              <small>Luz</small>
+              <strong>${eCalc.canCalc && eCalc.residualAmount !== null ? fmtS(eCalc.residualAmount) : '—'}</strong>
+            </div>
+            <div class="pay-cell total">
+              <small>Total</small>
+              <strong>${fmtS(round2((wCalc.canCalcBill && wCalc.residualM3 > 0 ? wCalc.residualAmount : 0) + (eCalc.canCalc && eCalc.residualAmount !== null ? eCalc.residualAmount : 0)))}</strong>
+            </div>
+          </div>
+        </div>
+      ` : ''}
+    `;
+  }
+
   function renderTenantsPage() {
     const active = state.tenants.filter((t) => t.active !== false);
     const inactive = state.tenants.filter((t) => t.active === false);
@@ -1567,21 +1854,23 @@
       <header class="hero">
         <div class="hero-top">
           <div>
-            <h1 style="margin:0;font-size:20px">Inquilinos</h1>
+            <h1>Inquilinos</h1>
             <p class="hero-sub">Lista única compartida para Agua y Electricidad</p>
           </div>
-          <button class="back-btn" onclick="window._openTenantModal()">+ Agregar</button>
+          ${gearBtnHtml()}
         </div>
       </header>
 
-      <div class="sec-head"><h2>Activos (${active.length})</h2></div>
+      <div class="sec-head">
+        <h2>Activos (${active.length})</h2>
+        <button class="link-btn" onclick="window._openTenantModal()">+ Agregar</button>
+      </div>
       <div class="list-card">
         ${active.length === 0 ? `<div class="empty">No hay inquilinos activos.</div>` :
           active.map((t) => `
             <div class="row">
               <div class="row-main">
                 <div class="row-title">${esc(t.name)}</div>
-                ${t.note ? `<div class="row-sub">${esc(t.note)}</div>` : ''}
               </div>
               <div class="row-actions">
                 <button class="icon-btn" onclick="window._openTenantModal('${t.id}')">✎</button>
@@ -1592,8 +1881,8 @@
       </div>
 
       ${inactive.length > 0 ? `
-        <div class="sec-head"><h2>Inactivos / retirados (${inactive.length})</h2></div>
-        <p class="sec-sub">Se conservan solo para mostrar sus meses pasados en el historial.</p>
+        <div class="sec-head"><h2>Inactivos (${inactive.length})</h2></div>
+        <p class="sec-sub">Se conservan para su historial de meses pasados.</p>
         <div class="list-card">
           ${inactive.map((t) => `
             <div class="row">
@@ -1614,9 +1903,10 @@
       <header class="hero">
         <div class="hero-top">
           <div>
-            <h1 style="margin:0;font-size:20px">Respaldo y datos</h1>
-            <p class="hero-sub">Guarda todo tu historial en Archivos o iCloud Drive</p>
+            <h1>Respaldo</h1>
+            <p class="hero-sub">Guarda tu historial en Archivos o iCloud Drive</p>
           </div>
+          ${gearBtnHtml()}
         </div>
       </header>
 
@@ -1632,16 +1922,12 @@
       </div>
 
       <div class="card">
-        <div class="row-title">Copia de seguridad unificada (.json)</div>
-        <p class="row-sub mt-8">Incluye inquilinos, lecturas actuales e historial completo de Agua y Electricidad.</p>
+        <div class="row-title">Copia de seguridad (.json)</div>
+        <p class="row-sub mt-8">Incluye inquilinos, lecturas actuales, formato de letra e historial de Agua y Electricidad.</p>
         <div class="btn-row mt-12">
-          <button class="btn btn-primary" onclick="window._exportBackup()">Exportar / Compartir</button>
-          <button class="btn btn-soft" onclick="document.getElementById('restoreFile').click()">Restaurar copia</button>
+          <button class="btn btn-primary" onclick="window._exportBackup()">Exportar</button>
+          <button class="btn btn-soft" onclick="document.getElementById('restoreFile').click()">Restaurar</button>
         </div>
-      </div>
-
-      <div class="alert info">
-        <strong>Tip para iPhone:</strong> abre esta página desde el ícono de la pantalla de inicio (no en pestañas de Safari) y guarda el archivo <code>.json</code> en <strong>Archivos / iCloud Drive</strong> cada vez que cierres un mes.
       </div>
     `;
   }
@@ -1686,13 +1972,11 @@
       return `
         <div class="hist-item">
           <div class="hist-head" onclick="window._toggleHist('${key}')">
-            <div>
+            <div style="min-width:0">
               <div class="row-title">${esc(h.period)}</div>
-              <div class="row-sub">
-                ${fmtDateShort(h.closedAt)}${deltaTxt ? ` · ${deltaTxt}` : ''}
-              </div>
+              <div class="row-sub">${fmtDateShort(h.closedAt)}${deltaTxt ? ` · ${deltaTxt}` : ''}</div>
             </div>
-            <div style="text-align:right">
+            <div style="text-align:right;flex-shrink:0">
               <div class="amount-lg mono">${fmtS(total)}</div>
               <div class="row-sub">${open ? 'Ocultar ▲' : 'Ver detalle ▼'}</div>
             </div>
@@ -1702,11 +1986,11 @@
               ${isWater ? `
                 <div class="hist-row"><span>Recibo Sedapal</span><strong>${fmtN(h.billM3)} m³ · ${fmtS(h.billAmount)}</strong></div>
               ` : `
-                <div class="hist-row"><span>Valor por kWh (voltio)</span><strong>S/ ${h.voltio} (× ${h.igvFactor || 1.18})</strong></div>
+                <div class="hist-row"><span>Voltio (kWh)</span><strong>S/ ${h.voltio} (× ${h.igvFactor || 1.18})</strong></div>
               `}
               ${(h.items || []).map((it) => `
                 <div class="hist-row">
-                  <span>${esc(it.name)} <small style="color:var(--muted)">(${fmtN(it.previous)}→${fmtN(it.current)} = ${fmtN(it.consumed)} ${unit})</small></span>
+                  <span>${esc(it.name)} <small style="color:var(--muted)">(${fmtN(it.previous)}→${fmtN(it.current)} · ${fmtN(it.consumed)} ${unit})</small></span>
                   <strong class="mono">${fmtS(it.amount)}</strong>
                 </div>
               `).join('')}
@@ -1718,7 +2002,7 @@
               ` : ''}
               ${!isWater && h.residualAmount !== null && h.residualAmount !== undefined ? `
                 <div class="hist-row">
-                  <span>Primer piso · restante <small style="color:var(--muted)">(recibo − inquilinos)</small></span>
+                  <span>Primer piso · compartido</span>
                   <strong class="mono">${fmtS(h.residualAmount)}</strong>
                 </div>
               ` : ''}
@@ -1773,9 +2057,7 @@
                     ${esc(r.tenant.name)}
                     ${r.err ? `<span class="badge err">Error</span>` : r.outlier ? `<span class="badge warn">Alto</span>` : r.consumed !== null ? `<span class="badge ok">${fmtN(r.consumed)} m³</span>` : `<span class="badge muted">Pendiente</span>`}
                   </div>
-                  <div class="row-sub mono">
-                    Ant: ${r.prev !== null ? fmtN(r.prev) : '—'} · Act: ${r.curr !== null ? fmtN(r.curr) : '—'}
-                  </div>
+                  <div class="row-sub mono">Ant: ${r.prev !== null ? fmtN(r.prev) : '—'} · Act: ${r.curr !== null ? fmtN(r.curr) : '—'}</div>
                 </div>
                 <div class="svc-cta water">Editar</div>
               </div>
@@ -1820,10 +2102,7 @@
                   ${r.consumed !== null ? `${fmtN(r.prev)} → ${fmtN(r.curr)} (${fmtN(r.consumed)} m³)` : 'Falta lectura'}
                 </div>
               </div>
-              <div class="row-actions">
-                <div class="amount-lg mono">${c.canCalcBill ? fmtS(r.amount) : '—'}</div>
-                ${c.canCalcBill ? `<button class="icon-btn" title="Compartir" onclick="window._shareBill('water','${r.tenant.id}')">↗</button>` : ''}
-              </div>
+              <div class="amount-lg mono">${c.canCalcBill ? fmtS(r.amount) : '—'}</div>
             </div>
           `).join('')}
           ${c.canCalcBill && c.residualM3 > 0 ? `
@@ -1852,13 +2131,14 @@
     }
 
     return `
+      ${backTopBar()}
       <header class="hero water">
         <div class="hero-top">
           <div>
-            <h1 style="margin:0;font-size:20px">Agua · Sedapal</h1>
+            <h1>Agua · Sedapal</h1>
             <p class="hero-sub">${esc(state.water.period)}</p>
           </div>
-          <button class="back-btn" onclick="window._goHome()">‹ Inicio</button>
+          ${gearBtnHtml()}
         </div>
         <div class="hero-stats">
           <div class="hero-stat"><small>Recibo</small><strong class="mono">${c.billAmount !== null ? fmtS(c.billAmount) : '—'}</strong></div>
@@ -1886,9 +2166,7 @@
         </div>
         <div class="card">
           <div class="row-title">Fórmula aplicada</div>
-          <div class="row-sub mt-8 mono">
-            (lectura actual − anterior) × voltio × ${c.igvFactor}
-          </div>
+          <div class="row-sub mt-8 mono">(lectura actual − anterior) × voltio × ${c.igvFactor}</div>
         </div>
         ${c.errors.map((e) => `<div class="alert err">${esc(e)}</div>`).join('')}
         ${c.warnings.map((w) => `<div class="alert warn">⚠ ${esc(w)}</div>`).join('')}
@@ -1899,7 +2177,7 @@
           </div>
           <div class="service-card" onclick="window._setSubTab('bill')">
             <h3>Tarifa / Voltio</h3>
-            <div class="svc-unit">${c.voltio !== null ? 'S/ ' + c.voltio + ' / kWh' : 'Ingresar valor'}</div>
+            <div class="svc-unit">${c.voltio !== null ? 'S/ ' + c.voltio + '/kWh' : 'Ingresar valor'}</div>
           </div>
         </div>
         <div class="mt-12">
@@ -1922,9 +2200,7 @@
                     ${esc(r.tenant.name)}
                     ${r.err ? `<span class="badge err">Error</span>` : r.outlier ? `<span class="badge warn">Alto</span>` : r.consumed !== null ? `<span class="badge ok">${fmtN(r.consumed)} kWh</span>` : `<span class="badge muted">Pendiente</span>`}
                   </div>
-                  <div class="row-sub mono">
-                    Ant: ${r.prev !== null ? fmtN(r.prev) : '—'} · Act: ${r.curr !== null ? fmtN(r.curr) : '—'}
-                  </div>
+                  <div class="row-sub mono">Ant: ${r.prev !== null ? fmtN(r.prev) : '—'} · Act: ${r.curr !== null ? fmtN(r.curr) : '—'}</div>
                 </div>
                 <div class="svc-cta elec">Editar</div>
               </div>
@@ -1941,7 +2217,7 @@
             <input type="number" step="0.01" inputmode="decimal" id="ebAmount" value="${esc(state.electricity.billAmount)}" placeholder="Ej: 320.50" />
           </label>
           <div class="grid-2">
-            <label class="field">Voltio (valor por kWh en S/)
+            <label class="field">Voltio (S/ por kWh)
               <input type="number" step="0.0001" inputmode="decimal" id="ebVoltio" value="${esc(state.electricity.voltio)}" placeholder="Ej: 0.7250" />
             </label>
             <label class="field">Factor IGV
@@ -1975,17 +2251,14 @@
                   ${r.consumed !== null ? `${fmtN(r.prev)} → ${fmtN(r.curr)} (${fmtN(r.consumed)} kWh)` : 'Falta lectura'}
                 </div>
               </div>
-              <div class="row-actions">
-                <div class="amount-lg mono">${c.canCalc ? fmtS(r.amount) : '—'}</div>
-                ${c.canCalc ? `<button class="icon-btn" title="Compartir" onclick="window._shareBill('electricity','${r.tenant.id}')">↗</button>` : ''}
-              </div>
+              <div class="amount-lg mono">${c.canCalc ? fmtS(r.amount) : '—'}</div>
             </div>
           `).join('')}
           ${c.canCalc && c.residualAmount !== null ? `
             <div class="row" style="background:#f8fafc">
               <div class="row-main">
                 <div class="row-title">Primer piso · compartido</div>
-                <div class="row-sub mono">Restante del recibo general (${fmtS(c.billAmount)})</div>
+                <div class="row-sub mono">Restante del recibo (${fmtS(c.billAmount)})</div>
               </div>
               <div class="amount-lg mono">${fmtS(c.residualAmount)}</div>
             </div>
@@ -2007,17 +2280,18 @@
     }
 
     return `
+      ${backTopBar()}
       <header class="hero elec">
         <div class="hero-top">
           <div>
-            <h1 style="margin:0;font-size:20px">Electricidad · Luz</h1>
+            <h1>Electricidad · Luz</h1>
             <p class="hero-sub">${esc(state.electricity.period)}</p>
           </div>
-          <button class="back-btn" onclick="window._goHome()">‹ Inicio</button>
+          ${gearBtnHtml()}
         </div>
         <div class="hero-stats">
-          <div class="hero-stat"><small>Voltio (kWh)</small><strong class="mono">${c.voltio !== null ? 'S/ ' + c.voltio : '—'}</strong></div>
-          <div class="hero-stat"><small>${c.billAmount !== null ? 'Recibo gral.' : 'Inquilinos'}</small><strong class="mono">${c.billAmount !== null ? fmtS(c.billAmount) : (c.canCalc ? fmtS(c.totalAmount) : '—')}</strong></div>
+          <div class="hero-stat"><small>Voltio</small><strong class="mono">${c.voltio !== null ? 'S/ ' + c.voltio : '—'}</strong></div>
+          <div class="hero-stat"><small>${c.billAmount !== null ? 'Recibo' : 'Inquilinos'}</small><strong class="mono">${c.billAmount !== null ? fmtS(c.billAmount) : (c.canCalc ? fmtS(c.totalAmount) : '—')}</strong></div>
           <div class="hero-stat"><small>Lecturas</small><strong>${c.completeCount}/${c.totalCount}</strong></div>
         </div>
       </header>
@@ -2030,33 +2304,23 @@
     const app = document.getElementById('app');
     const bnav = document.getElementById('bnav');
 
-    if (view === 'home') {
-      app.innerHTML = renderHome();
-      bnav.style.display = 'block';
-    } else if (view === 'tenants') {
-      app.innerHTML = renderTenantsPage();
-      bnav.style.display = 'block';
-    } else if (view === 'backup') {
-      app.innerHTML = renderBackupPage();
-      bnav.style.display = 'block';
-    } else if (view === 'water') {
-      app.innerHTML = renderWater();
-      bnav.style.display = 'none';
-      app.style.paddingBottom = 'calc(var(--safe-bottom) + 28px)';
-    } else if (view === 'elec') {
-      app.innerHTML = renderElec();
-      bnav.style.display = 'none';
-      app.style.paddingBottom = 'calc(var(--safe-bottom) + 28px)';
-    }
+    if (view === 'home') app.innerHTML = renderHome();
+    else if (view === 'tenants') app.innerHTML = renderTenantsPage();
+    else if (view === 'payments') app.innerHTML = renderGlobalPayments();
+    else if (view === 'backup') app.innerHTML = renderBackupPage();
+    else if (view === 'water') app.innerHTML = renderWater();
+    else if (view === 'elec') app.innerHTML = renderElec();
 
-    if (view === 'home' || view === 'tenants' || view === 'backup') {
-      app.style.paddingBottom = 'calc(var(--safe-bottom) + 88px)';
+    const showNav = ['home', 'tenants', 'payments', 'backup'].includes(view);
+    bnav.style.display = showNav ? 'block' : 'none';
+    app.style.paddingBottom = showNav ? 'calc(var(--safe-bottom) + 90px)' : 'calc(var(--safe-bottom) + 28px)';
+
+    if (showNav) {
       document.querySelectorAll('.bnav button').forEach((b) => {
         b.classList.toggle('active', b.dataset.nav === view);
       });
     }
 
-    // Bind dynamic inputs
     const wp = document.getElementById('wPeriod');
     if (wp) wp.addEventListener('change', async () => {
       state.water.period = wp.value.trim() || currentPeriodName();
@@ -2093,7 +2357,6 @@
     });
   }
 
-  // Bottom nav clicks
   document.querySelectorAll('.bnav button').forEach((btn) => {
     btn.addEventListener('click', () => {
       view = btn.dataset.nav;
@@ -2102,8 +2365,8 @@
     });
   });
 
-  // Expose handlers
   window._closeSheet = closeSheet;
+  window._openSettings = openSettingsModal;
   window._goHome = () => { view = 'home'; render(); window.scrollTo(0, 0); };
   window._openService = (svc) => { view = svc; subTab = 'summary'; render(); window.scrollTo(0, 0); };
   window._setSubTab = (t) => { subTab = t; render(); window.scrollTo(0, 0); };
@@ -2113,11 +2376,10 @@
   window._openReading = openReadingModal;
   window._openCloseMonth = openCloseMonthModal;
   window._undoClose = undoLastClose;
-  window._shareBill = shareTenantBill;
+  window._shareCombined = shareCombinedBill;
   window._exportBackup = exportBackup;
   window._toggleHist = (k) => { expandedHist[k] = !expandedHist[k]; render(); };
 
-  // Register Service Worker
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
