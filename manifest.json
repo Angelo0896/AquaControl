@@ -1,0 +1,9 @@
+{
+  "name": "AquaControl - Medición de agua",
+  "short_name": "AquaControl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#102d46",
+  "description": "Control local de lecturas y distribución del recibo de agua."
+}
