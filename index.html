@@ -42,6 +42,52 @@
       --title-weight: 700;
     }
 
+    html[data-theme="dark"] {
+      --bg: #0b141e;
+      --card: #132130;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #233548;
+      --blue-soft: #10324a;
+      --amber-soft: #3a2a0b;
+      --green-soft: #0c3529;
+      --ok-soft: #0f3822;
+      --danger-soft: #3e1717;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+    }
+    html[data-theme="dark"] .nav-back { color: #7cc7f7; }
+    html[data-theme="dark"] .bnav { background: rgba(19, 33, 48, 0.94); }
+    html[data-theme="dark"] .bnav button.active { color: #7cc7f7; }
+    html[data-theme="dark"] .tabs,
+    html[data-theme="dark"] .seg { background: #0f1b27; }
+    html[data-theme="dark"] .tab.active,
+    html[data-theme="dark"] .seg button.active { background: #1c3146; color: #f8fafc; }
+    html[data-theme="dark"] .sheet { background: #132130; color: var(--text); }
+    html[data-theme="dark"] .icon-btn,
+    html[data-theme="dark"] .btn-soft { background: #1c3146; color: #f1f5f9; border-color: #294158; }
+    html[data-theme="dark"] .icon-btn.del { background: #3e1717; color: #fca5a5; border-color: #7f1d1d; }
+    html[data-theme="dark"] label.field input,
+    html[data-theme="dark"] label.field select,
+    html[data-theme="dark"] .pending-input { background: #0f1b27; color: #f8fafc; border-color: #2d445b; color-scheme: dark; }
+    html[data-theme="dark"] .pay-grid,
+    html[data-theme="dark"] .hist-body,
+    html[data-theme="dark"] table.db-table th { background: #0f1b27; color: #e2e8f0; }
+    html[data-theme="dark"] .hist-item,
+    html[data-theme="dark"] .db-scroll { background: #132130; }
+    html[data-theme="dark"] .amount-lg,
+    html[data-theme="dark"] .pay-cell.total strong { color: #7cc7f7; }
+    html[data-theme="dark"] .link-btn { color: #7cc7f7; }
+    html[data-theme="dark"] .alert.info { color: #bae6fd; border-color: #1e4f73; }
+    html[data-theme="dark"] .alert.warn { color: #fde68a; border-color: #78530b; }
+    html[data-theme="dark"] .alert.err { color: #fecaca; border-color: #7f1d1d; }
+    html[data-theme="dark"] .alert.ok { color: #bbf7d0; border-color: #166534; }
+    html[data-theme="dark"] .svc-cta.water { color: #7cc7f7; }
+    html[data-theme="dark"] .svc-cta.elec { color: #fcd34d; }
+    html[data-theme="dark"] .svc-cta.net { color: #6ee7b7; }
+    html[data-theme="dark"] .row[style*="background:#f8fafc"] { background: #0f1b27 !important; }
+    html[data-theme="dark"] .svc-cta[style*="background:#e8eef4"] { background: #1c3146 !important; color: #f1f5f9 !important; }
+    html[data-theme="dark"] .switch { background: #334155; }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
@@ -574,6 +620,20 @@
     return currentPeriodName();
   }
 
+  function formatDateRange(fromIso, toIso, fallback = '') {
+    const fmtDM = (iso) => {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+      const [, m, d] = iso.split('-');
+      return `${d}/${m}`;
+    };
+    const f = fmtDM(fromIso);
+    const t = fmtDM(toIso);
+    if (f && t) return `${f} al ${t}`;
+    if (f) return f;
+    if (t) return t;
+    return fallback || '';
+  }
+
   function fmtDateShort(iso) {
     if (!iso) return 'Nunca';
     const d = new Date(iso);
@@ -604,13 +664,17 @@
       version: 4,
       tenants: [], // { id, name, active, hasInternet }
       lastBackupAt: null,
-      uiPrefs: { fontFamily: 'system', fontSize: 'normal', bold: false },
+      uiPrefs: { fontFamily: 'system', fontSize: 'normal', bold: false, theme: 'system' },
       internet: { amount: 30 },
-      water: { period: p, dateRange: '', billM3: '', billAmount: '', readings: {}, history: [] },
-      electricity: { period: p, dateRange: '', voltio: '', igvFactor: 1.18, billAmount: '', readings: {}, history: [] },
+      water: { period: p, dateRange: '', dateFrom: '', dateTo: '', billM3: '', billAmount: '', readings: {}, history: [] },
+      electricity: { period: p, dateRange: '', dateFrom: '', dateTo: '', voltio: '', igvFactor: 1.18, billAmount: '', readings: {}, history: [] },
       pending: {
         water: {},       // tenantId: number|string
         electricity: {}, // tenantId: number|string
+        waterFrom: '',
+        waterTo: '',
+        elecFrom: '',
+        elecTo: '',
         waterNote: '',
         elecNote: ''
       }
@@ -657,6 +721,7 @@
       base.uiPrefs.fontFamily = FONTS[raw.uiPrefs.fontFamily] ? raw.uiPrefs.fontFamily : 'system';
       base.uiPrefs.fontSize = ['small', 'normal', 'large'].includes(raw.uiPrefs.fontSize) ? raw.uiPrefs.fontSize : 'normal';
       base.uiPrefs.bold = !!raw.uiPrefs.bold;
+      base.uiPrefs.theme = ['system', 'light', 'dark'].includes(raw.uiPrefs.theme) ? raw.uiPrefs.theme : 'system';
     }
     if (raw.internet && typeof raw.internet === 'object') {
       base.internet.amount = parseNum(raw.internet.amount) ?? 0;
@@ -664,6 +729,8 @@
     if (raw.water && typeof raw.water === 'object') {
       base.water.period = raw.water.period || currentPeriodName();
       base.water.dateRange = String(raw.water.dateRange || '');
+      base.water.dateFrom = String(raw.water.dateFrom || '');
+      base.water.dateTo = String(raw.water.dateTo || '');
       base.water.billM3 = raw.water.billM3 ?? '';
       base.water.billAmount = raw.water.billAmount ?? '';
       base.water.readings = raw.water.readings && typeof raw.water.readings === 'object' ? raw.water.readings : {};
@@ -672,6 +739,8 @@
     if (raw.electricity && typeof raw.electricity === 'object') {
       base.electricity.period = raw.electricity.period || currentPeriodName();
       base.electricity.dateRange = String(raw.electricity.dateRange || '');
+      base.electricity.dateFrom = String(raw.electricity.dateFrom || '');
+      base.electricity.dateTo = String(raw.electricity.dateTo || '');
       base.electricity.voltio = raw.electricity.voltio ?? '';
       base.electricity.igvFactor = parseNum(raw.electricity.igvFactor) ?? 1.18;
       base.electricity.billAmount = raw.electricity.billAmount ?? '';
@@ -681,18 +750,34 @@
     if (raw.pending && typeof raw.pending === 'object') {
       base.pending.water = raw.pending.water && typeof raw.pending.water === 'object' ? raw.pending.water : {};
       base.pending.electricity = raw.pending.electricity && typeof raw.pending.electricity === 'object' ? raw.pending.electricity : {};
+      base.pending.waterFrom = String(raw.pending.waterFrom || '');
+      base.pending.waterTo = String(raw.pending.waterTo || '');
+      base.pending.elecFrom = String(raw.pending.elecFrom || '');
+      base.pending.elecTo = String(raw.pending.elecTo || '');
       base.pending.waterNote = String(raw.pending.waterNote || '');
       base.pending.elecNote = String(raw.pending.elecNote || '');
     }
     return base;
   }
 
+  const darkMQ = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
   function applyUiPrefs() {
-    const prefs = state.uiPrefs || { fontFamily: 'system', fontSize: 'normal', bold: false };
+    const prefs = state.uiPrefs || { fontFamily: 'system', fontSize: 'normal', bold: false, theme: 'system' };
     document.documentElement.style.setProperty('--app-font', FONTS[prefs.fontFamily] || FONTS.system);
     const scaleMap = { small: '0.92', normal: '1', large: '1.08' };
     document.documentElement.style.setProperty('--font-scale', scaleMap[prefs.fontSize] || '1');
     document.body.classList.toggle('is-bold', !!prefs.bold);
+
+    const t = prefs.theme || 'system';
+    const isDark = t === 'dark' || (t === 'system' && darkMQ && darkMQ.matches);
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b141e' : '#102d46');
+  }
+  if (darkMQ && darkMQ.addEventListener) {
+    darkMQ.addEventListener('change', () => {
+      if ((state.uiPrefs?.theme || 'system') === 'system') applyUiPrefs();
+    });
   }
 
   // ---------- IndexedDB + localStorage mirror ----------
@@ -1020,6 +1105,15 @@
       </button>
 
       <div style="margin-bottom:14px">
+        <div class="row-sub" style="font-weight:700">Apariencia</div>
+        <div class="seg" id="segTheme">
+          <button type="button" data-val="system" class="${(p.theme || 'system') === 'system' ? 'active' : ''}">Sistema</button>
+          <button type="button" data-val="light" class="${p.theme === 'light' ? 'active' : ''}">Claro</button>
+          <button type="button" data-val="dark" class="${p.theme === 'dark' ? 'active' : ''}">Oscuro</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px">
         <div class="row-sub" style="font-weight:700">Tipo de letra</div>
         <div class="seg four" id="segFont">
           <button type="button" data-val="system" class="${p.fontFamily === 'system' ? 'active' : ''}">Sistema</button>
@@ -1046,6 +1140,12 @@
       <button class="btn btn-soft btn-block" onclick="window._closeSheet()">Listo</button>
     `);
 
+    document.querySelectorAll('#segTheme button').forEach((b) => {
+      b.addEventListener('click', async () => {
+        state.uiPrefs.theme = b.dataset.val;
+        applyUiPrefs(); await saveState(); openSettingsModal(); render();
+      });
+    });
     document.querySelectorAll('#segFont button').forEach((b) => {
       b.addEventListener('click', async () => {
         state.uiPrefs.fontFamily = b.dataset.val;
@@ -1280,7 +1380,7 @@
           }))
         });
         calc.rows.forEach((r) => { state.water.readings[r.tenant.id] = { previous: r.curr, current: null }; });
-        state.water.period = nextP; state.water.dateRange = ''; state.water.billM3 = ''; state.water.billAmount = '';
+        state.water.period = nextP; state.water.dateRange = ''; state.water.dateFrom = ''; state.water.dateTo = ''; state.water.billM3 = ''; state.water.billAmount = '';
       } else {
         state.electricity.history.unshift({
           id: 'h_' + Date.now(), period, dateRange: state.electricity.dateRange || '', closedAt: new Date().toISOString(),
@@ -1295,7 +1395,7 @@
           }))
         });
         calc.rows.forEach((r) => { state.electricity.readings[r.tenant.id] = { previous: r.curr, current: null }; });
-        state.electricity.period = nextP; state.electricity.dateRange = ''; state.electricity.voltio = ''; state.electricity.billAmount = '';
+        state.electricity.period = nextP; state.electricity.dateRange = ''; state.electricity.dateFrom = ''; state.electricity.dateTo = ''; state.electricity.voltio = ''; state.electricity.billAmount = '';
       }
       await saveState();
       render();
@@ -1424,13 +1524,21 @@
         r.current = val;
         delete state.pending[svc][t.id];
       });
-      if (svc === 'water' && state.pending.waterNote) {
-        if (!state.water.dateRange) state.water.dateRange = state.pending.waterNote;
-        state.pending.waterNote = '';
+      if (svc === 'water') {
+        if (state.pending.waterFrom || state.pending.waterTo) {
+          state.water.dateFrom = state.pending.waterFrom;
+          state.water.dateTo = state.pending.waterTo;
+          state.water.dateRange = formatDateRange(state.pending.waterFrom, state.pending.waterTo);
+        }
+        state.pending.waterFrom = ''; state.pending.waterTo = ''; state.pending.waterNote = '';
       }
-      if (svc === 'electricity' && state.pending.elecNote) {
-        if (!state.electricity.dateRange) state.electricity.dateRange = state.pending.elecNote;
-        state.pending.elecNote = '';
+      if (svc === 'electricity') {
+        if (state.pending.elecFrom || state.pending.elecTo) {
+          state.electricity.dateFrom = state.pending.elecFrom;
+          state.electricity.dateTo = state.pending.elecTo;
+          state.electricity.dateRange = formatDateRange(state.pending.elecFrom, state.pending.elecTo);
+        }
+        state.pending.elecFrom = ''; state.pending.elecTo = ''; state.pending.elecNote = '';
       }
       await saveState();
       closeSheet();
@@ -1651,6 +1759,354 @@
         await navigator.clipboard.writeText(lines.join('\n'));
         toast('Texto copiado');
       } catch { toast('Mantén pulsada la imagen para compartir'); }
+    });
+  }
+
+  // ---------- A4 Print Summary Image Generator (Tenants only, auto-fit) ----------
+  function generateA4Canvas() {
+    const W = 1240;  // A4 portrait ~150 DPI
+    const H = 1754;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const wCalc = calcWater();
+    const eCalc = calcElec();
+    const tenants = activeTenants();
+    const periodLabel = state.water.period || state.electricity.period || currentPeriodName();
+
+    // Pure white background (ink-friendly for A4 printing)
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    const mx = 56;
+    const innerW = W - mx * 2;
+
+    // Header banner
+    const hdrY = 52;
+    const hdrH = 152;
+    roundRect(ctx, mx, hdrY, innerW, hdrH, 26);
+    const grad = ctx.createLinearGradient(mx, hdrY, mx + innerW, hdrY + hdrH);
+    grad.addColorStop(0, '#102d46');
+    grad.addColorStop(1, '#1c4d73');
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Small tri-service emblem
+    const ix = mx + 58;
+    const iy = hdrY + 76;
+    // droplet
+    ctx.beginPath();
+    ctx.moveTo(ix - 18, iy - 32);
+    ctx.quadraticCurveTo(ix + 2, iy - 2, ix - 18, iy + 8);
+    ctx.quadraticCurveTo(ix - 38, iy - 2, ix - 18, iy - 32);
+    ctx.fillStyle = '#2999db';
+    ctx.fill();
+    // bolt
+    ctx.beginPath();
+    ctx.moveTo(ix + 16, iy - 34);
+    ctx.lineTo(ix + 2, iy - 6);
+    ctx.lineTo(ix + 12, iy - 6);
+    ctx.lineTo(ix + 6, iy + 16);
+    ctx.lineTo(ix + 28, iy - 14);
+    ctx.lineTo(ix + 16, iy - 14);
+    ctx.closePath();
+    ctx.fillStyle = '#f59e0b';
+    ctx.fill();
+    // wifi arcs
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(ix + 6, iy + 30, 18, Math.PI * 1.22, Math.PI * 1.78);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(ix + 6, iy + 30, 10, Math.PI * 1.22, Math.PI * 1.78);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(ix + 6, iy + 30, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#10b981';
+    ctx.fill();
+
+    // Title
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 46px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif';
+    ctx.fillText('ServiCasa', mx + 114, hdrY + 72);
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.font = '500 22px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+    ctx.fillText('Resumen General de Servicios', mx + 114, hdrY + 108);
+
+    // Period on right
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+    ctx.fillText(periodLabel, mx + innerW - 44, hdrY + 86);
+
+    // Date strip
+    const stripY = hdrY + hdrH + 22;
+    const stripH = 60;
+    roundRect(ctx, mx, stripY, innerW, stripH, 16);
+    ctx.fillStyle = '#f3f6fa';
+    ctx.fill();
+
+    const datePills = [
+      { dot: '#f59e0b', text: `Luz: ${state.electricity.dateRange || 'Sin rango'}` },
+      { dot: '#2999db', text: `Agua: ${state.water.dateRange || 'Sin rango'}` },
+      { dot: '#10b981', text: `Internet: ${fmtS(parseNum(state.internet.amount) ?? 0)}` }
+    ];
+    let px = mx + 22;
+    ctx.font = '600 19px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    datePills.forEach((pill) => {
+      const tw = ctx.measureText(pill.text).width;
+      const pw = tw + 52;
+      roundRect(ctx, px, stripY + 11, pw, 38, 19);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(px + 20, stripY + 30, 7, 0, Math.PI * 2);
+      ctx.fillStyle = pill.dot;
+      ctx.fill();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillText(pill.text, px + 36, stripY + 36);
+      px += pw + 16;
+    });
+
+    // Bottom summary bar dimensions
+    const sumH = 166;
+    const sumY = H - 52 - sumH;
+
+    // Grid area for active tenants ONLY (no "Primer piso · compartido")
+    const gridTop = stripY + stripH + 28;
+    const gridBottom = sumY - 28;
+    const availH = gridBottom - gridTop;
+
+    const count = tenants.length;
+    if (count === 0) {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 28px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+      ctx.fillText('No hay inquilinos activos para mostrar.', W / 2, gridTop + availH / 2);
+    } else {
+      const cols = count === 1 ? 1 : (count <= 10 ? 2 : 3);
+      const rows = Math.ceil(count / cols);
+      const gapX = cols === 3 ? 22 : 28;
+      const gapY = rows >= 5 ? 16 : 24;
+      const cardW = (innerW - gapX * (cols - 1)) / cols;
+      const maxCardH = rows === 1 ? 390 : (rows === 2 ? 360 : 340);
+      const cardH = Math.min(maxCardH, (availH - gapY * (rows - 1)) / rows);
+      const s = Math.max(0.62, Math.min(1, cardH / 320)); // auto-scale factor
+
+      tenants.forEach((t, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const cx = mx + col * (cardW + gapX);
+        const cy = gridTop + row * (cardH + gapY);
+
+        const wRow = wCalc.rows.find((r) => r.tenant.id === t.id);
+        const eRow = eCalc.rows.find((r) => r.tenant.id === t.id);
+        const wAmt = wCalc.canCalcBill && wRow ? wRow.amount : null;
+        const eAmt = eCalc.canCalc && eRow ? eRow.amount : null;
+        const netAmt = internetFeeFor(t);
+        const total = round2((wAmt ?? 0) + (eAmt ?? 0) + netAmt);
+
+        // Card shell
+        roundRect(ctx, cx, cy, cardW, cardH, 20 * s);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        const padX = 24 * s;
+        let ty = cy + 44 * s;
+
+        // Tenant name
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#102d46';
+        ctx.font = `800 ${Math.round(30 * s)}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif`;
+        ctx.fillText(t.name, cx + padX, ty, cardW - padX * 2);
+
+        // Divider
+        ty += 16 * s;
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx + padX, ty);
+        ctx.lineTo(cx + cardW - padX, ty);
+        ctx.stroke();
+
+        const lineItems = [
+          {
+            dot: '#2999db',
+            label: 'Agua',
+            sub: wRow && wRow.consumed !== null ? `${fmtN(wRow.prev)} → ${fmtN(wRow.curr)} · ${fmtN(wRow.consumed)} m³` : 'Sin lectura',
+            val: wAmt !== null ? fmtS(wAmt) : '—',
+            muted: wAmt === null
+          },
+          {
+            dot: '#f59e0b',
+            label: 'Luz',
+            sub: eRow && eRow.consumed !== null ? `${fmtN(eRow.prev)} → ${fmtN(eRow.curr)} · ${fmtN(eRow.consumed)} kWh` : 'Sin lectura',
+            val: eAmt !== null ? fmtS(eAmt) : '—',
+            muted: eAmt === null
+          },
+          {
+            dot: netAmt > 0 ? '#10b981' : '#94a3b8',
+            label: 'Internet',
+            sub: '',
+            val: netAmt > 0 ? fmtS(netAmt) : 'No aplica',
+            muted: netAmt <= 0
+          }
+        ];
+
+        const barH = 54 * s;
+        const barY = cy + cardH - barH - 18 * s;
+        const itemsTop = ty + 24 * s;
+        const itemsAvail = barY - itemsTop - 10 * s;
+        const step = itemsAvail / lineItems.length;
+
+        lineItems.forEach((it, i) => {
+          const ly = itemsTop + i * step + 10 * s;
+          ctx.beginPath();
+          ctx.arc(cx + padX + 7 * s, ly + 4 * s, 7 * s, 0, Math.PI * 2);
+          ctx.fillStyle = it.dot;
+          ctx.fill();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1e293b';
+          ctx.font = `700 ${Math.round(22 * s)}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`;
+          ctx.fillText(it.label, cx + padX + 24 * s, ly + 10 * s);
+
+          if (it.sub) {
+            ctx.fillStyle = '#64748b';
+            ctx.font = `500 ${Math.round(15 * s)}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`;
+            ctx.fillText(it.sub, cx + padX + 24 * s, ly + 29 * s, cardW * 0.56);
+          }
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = it.muted ? '#94a3b8' : '#102d46';
+          ctx.font = `${it.muted ? '600' : '700'} ${Math.round(23 * s)}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`;
+          ctx.fillText(it.val, cx + cardW - padX, ly + 12 * s);
+        });
+
+        // Total navy pill
+        roundRect(ctx, cx + padX, barY, cardW - padX * 2, barH, 14 * s);
+        ctx.fillStyle = '#102d46';
+        ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = `700 ${Math.round(19 * s)}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`;
+        ctx.fillText('TOTAL', cx + padX + 20 * s, barY + barH * 0.64);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.round(26 * s)}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif`;
+        ctx.fillText(fmtS(total), cx + cardW - padX - 20 * s, barY + barH * 0.66);
+      });
+    }
+
+    // Bottom general summary box
+    roundRect(ctx, mx, sumY, innerW, sumH, 22);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fill();
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#102d46';
+    ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif';
+    ctx.fillText('Resumen General del Mes', mx + 28, sumY + 42);
+
+    const totW = wCalc.billAmount !== null && wCalc.billAmount !== '' ? Number(wCalc.billAmount) : 0;
+    const totE = eCalc.billAmount !== null && eCalc.billAmount !== '' ? Number(eCalc.billAmount) : (eCalc.canCalc ? eCalc.totalAmount : 0);
+    const totNet = round2(tenants.reduce((acc, t) => acc + internetFeeFor(t), 0));
+    const totGen = round2(totW + totE + totNet);
+
+    const boxes = [
+      { label: 'Recibo Agua', val: fmtS(totW), bar: '#2999db', dark: false },
+      { label: 'Recibo Luz', val: fmtS(totE), bar: '#f59e0b', dark: false },
+      { label: 'Total Internet', val: fmtS(totNet), bar: '#10b981', dark: false },
+      { label: 'Total General', val: fmtS(totGen), bar: '#102d46', dark: true }
+    ];
+    const bGap = 18;
+    const bW = (innerW - 56 - bGap * 3) / 4;
+    const bH = 82;
+    const bY = sumY + 60;
+
+    boxes.forEach((b, i) => {
+      const bx = mx + 28 + i * (bW + bGap);
+      roundRect(ctx, bx, bY, bW, bH, 14);
+      ctx.fillStyle = b.dark ? '#102d46' : '#ffffff';
+      ctx.fill();
+      if (!b.dark) {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        // left color accent
+        roundRect(ctx, bx + 2, bY + 12, 6, bH - 24, 3);
+        ctx.fillStyle = b.bar;
+        ctx.fill();
+      }
+      ctx.textAlign = 'left';
+      ctx.fillStyle = b.dark ? 'rgba(255,255,255,0.82)' : '#64748b';
+      ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif';
+      ctx.fillText(b.label, bx + 18, bY + 30);
+
+      ctx.fillStyle = b.dark ? '#ffffff' : '#102d46';
+      ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif';
+      ctx.fillText(b.val, bx + 18, bY + 64, bW - 26);
+    });
+
+    return canvas;
+  }
+
+  function openA4Modal() {
+    const canvas = generateA4Canvas();
+    const dataUrl = canvas.toDataURL('image/png');
+    const periodLabel = (state.water.period || state.electricity.period || currentPeriodName()).replace(/[^a-zA-Z0-9_-]/g, '_');
+
+    openSheet(`
+      <div class="sheet-head">
+        <h3>Hoja A4 para imprimir</h3>
+        <button class="icon-btn" type="button" onclick="window._closeSheet()">✕</button>
+      </div>
+      <img src="${dataUrl}" alt="Resumen A4 ServiCasa" class="preview-img" style="max-height:58dvh;object-fit:contain;background:#fff" />
+      <div class="btn-row mt-12">
+        <button class="btn btn-primary" id="btnSendA4">Compartir / Imprimir</button>
+        <button class="btn btn-soft" onclick="window._closeSheet()">Cerrar</button>
+      </div>
+    `);
+
+    document.getElementById('btnSendA4').addEventListener('click', () => {
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const filename = `ServiCasa-A4-${periodLabel}.png`;
+        try {
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: `ServiCasa — Hoja A4` });
+            return;
+          }
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('Hoja A4 descargada');
+      }, 'image/png');
     });
   }
 
@@ -1878,9 +2334,14 @@
       </div>
 
       <div class="card">
-        <label class="field" style="margin-bottom:0">Fechas de medición / corte (opcional)
-          <input type="text" id="pendingNote" value="${esc(noteVal)}" placeholder="${isWater ? 'Ej: 07/11 al 07/12' : 'Ej: 27/10 al 27/11'}" />
-        </label>
+        <div class="grid-2">
+          <label class="field" style="margin-bottom:0">Corte desde
+            <input type="date" id="pendingFrom" value="${esc(isWater ? state.pending.waterFrom : state.pending.elecFrom)}" />
+          </label>
+          <label class="field" style="margin-bottom:0">Corte hasta
+            <input type="date" id="pendingTo" value="${esc(isWater ? state.pending.waterTo : state.pending.elecTo)}" />
+          </label>
+        </div>
       </div>
 
       <div class="list-card">
@@ -1983,6 +2444,11 @@
           ${gearBtnHtml()}
         </div>
       </header>
+      ${tenants.length > 0 ? `
+        <button class="btn btn-primary btn-block" style="margin-bottom:12px" onclick="window._openA4()">
+          Generar hoja A4 para imprimir
+        </button>
+      ` : ''}
 
       ${tenants.length === 0 ? `
         <div class="card empty">No hay inquilinos registrados todavía.</div>
@@ -2191,9 +2657,10 @@
     } else if (subTab === 'bill') {
       content = `
         <div class="card">
+          <label class="field">Periodo<input type="text" id="wbPeriod" value="${esc(state.water.period)}" /></label>
           <div class="grid-2">
-            <label class="field">Periodo<input type="text" id="wbPeriod" value="${esc(state.water.period)}" /></label>
-            <label class="field">Fechas medición<input type="text" id="wbRange" value="${esc(state.water.dateRange)}" placeholder="Ej: 07/11 al 07/12" /></label>
+            <label class="field">Medición desde<input type="date" id="wbFrom" value="${esc(state.water.dateFrom)}" /></label>
+            <label class="field">Medición hasta<input type="date" id="wbTo" value="${esc(state.water.dateTo)}" /></label>
           </div>
           <div class="grid-2">
             <label class="field">Consumo Sedapal (m³)<input type="number" step="0.01" inputmode="decimal" id="wbM3" value="${esc(state.water.billM3)}" /></label>
@@ -2276,9 +2743,10 @@
     } else if (subTab === 'bill') {
       content = `
         <div class="card">
+          <label class="field">Periodo<input type="text" id="ebPeriod" value="${esc(state.electricity.period)}" /></label>
           <div class="grid-2">
-            <label class="field">Periodo<input type="text" id="ebPeriod" value="${esc(state.electricity.period)}" /></label>
-            <label class="field">Fechas medición<input type="text" id="ebRange" value="${esc(state.electricity.dateRange)}" placeholder="Ej: 27/10 al 27/11" /></label>
+            <label class="field">Medición desde<input type="date" id="ebFrom" value="${esc(state.electricity.dateFrom)}" /></label>
+            <label class="field">Medición hasta<input type="date" id="ebTo" value="${esc(state.electricity.dateTo)}" /></label>
           </div>
           <label class="field">Total recibo general de luz (S/)<input type="number" step="0.01" inputmode="decimal" id="ebAmount" value="${esc(state.electricity.billAmount)}" /></label>
           <div class="grid-2">
@@ -2353,7 +2821,9 @@
     const btnW = document.getElementById('btnSaveWBill');
     if (btnW) btnW.addEventListener('click', async () => {
       state.water.period = document.getElementById('wbPeriod').value.trim() || currentPeriodName();
-      state.water.dateRange = document.getElementById('wbRange').value.trim();
+      state.water.dateFrom = document.getElementById('wbFrom').value;
+      state.water.dateTo = document.getElementById('wbTo').value;
+      state.water.dateRange = formatDateRange(state.water.dateFrom, state.water.dateTo);
       state.water.billM3 = document.getElementById('wbM3').value;
       state.water.billAmount = document.getElementById('wbAmt').value;
       await saveState(); toast('Recibo de Sedapal guardado'); render();
@@ -2362,7 +2832,9 @@
     const btnE = document.getElementById('btnSaveEBill');
     if (btnE) btnE.addEventListener('click', async () => {
       state.electricity.period = document.getElementById('ebPeriod').value.trim() || currentPeriodName();
-      state.electricity.dateRange = document.getElementById('ebRange').value.trim();
+      state.electricity.dateFrom = document.getElementById('ebFrom').value;
+      state.electricity.dateTo = document.getElementById('ebTo').value;
+      state.electricity.dateRange = formatDateRange(state.electricity.dateFrom, state.electricity.dateTo);
       state.electricity.billAmount = document.getElementById('ebAmount').value;
       state.electricity.voltio = document.getElementById('ebVoltio').value;
       state.electricity.igvFactor = parseNum(document.getElementById('ebIgv').value) ?? 1.18;
@@ -2378,12 +2850,22 @@
     const dbSel = document.getElementById('dbMonthSelect');
     if (dbSel) dbSel.addEventListener('change', () => { dbFilterMonth = dbSel.value; render(); });
 
-    const pNote = document.getElementById('pendingNote');
-    if (pNote) pNote.addEventListener('input', () => {
-      if (pendingTab === 'water') state.pending.waterNote = pNote.value;
-      else state.pending.elecNote = pNote.value;
+    const pFrom = document.getElementById('pendingFrom');
+    const pTo = document.getElementById('pendingTo');
+    const savePendDates = () => {
+      if (pendingTab === 'water') {
+        state.pending.waterFrom = pFrom ? pFrom.value : '';
+        state.pending.waterTo = pTo ? pTo.value : '';
+        state.pending.waterNote = formatDateRange(state.pending.waterFrom, state.pending.waterTo);
+      } else {
+        state.pending.elecFrom = pFrom ? pFrom.value : '';
+        state.pending.elecTo = pTo ? pTo.value : '';
+        state.pending.elecNote = formatDateRange(state.pending.elecFrom, state.pending.elecTo);
+      }
       saveState();
-    });
+    };
+    if (pFrom) pFrom.addEventListener('change', savePendDates);
+    if (pTo) pTo.addEventListener('change', savePendDates);
 
     document.querySelectorAll('.pending-input').forEach((inp) => {
       inp.addEventListener('input', () => {
@@ -2412,6 +2894,7 @@
   window._openCloseMonth = openCloseMonthModal;
   window._undoClose = undoLastClose;
   window._shareImage = openShareImageModal;
+  window._openA4 = openA4Modal;
   window._exportBackup = exportBackup;
   window._exportCSV = exportDatabaseCSV;
   window._exportAllCSV = () => { dbFilterMonth = 'all'; exportDatabaseCSV(); };
